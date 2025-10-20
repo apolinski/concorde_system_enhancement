@@ -831,7 +831,7 @@
   </DefaultTemplateParameters>
   <UseTemplate Name="ASOBO_GT_Anim_Code">
     <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
-    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.4 - 80 * 25 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min</ANIM_CODE>
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.4 - 70 * 25 (L:TO_CG_SWITCH, bool) if{ 5 + } max 95 min</ANIM_CODE>
   </UseTemplate>
 </Template>
 <Template Name="DCD_MACH_GAUGE_PILOT">
@@ -842,7 +842,7 @@
   </DefaultTemplateParameters>
   <UseTemplate Name="ASOBO_GT_Anim_Code">
     <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
-    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.4 - 80 * 25 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min</ANIM_CODE>
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.4 - 70 * 25 (L:TO_CG_SWITCH, bool) if{ 5 + } max 95 min</ANIM_CODE>
   </UseTemplate>
 </Template>
 <!-- NAV DIALS -->

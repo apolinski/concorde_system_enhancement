@@ -71,24 +71,9 @@
       "date": 133921986460000000
     },
     {
-      "path": "ContentInfo/dcdesigns-aircraft-concorde/productdata.txt",
-      "size": 576,
-      "date": 134032628190197617
-    },
-    {
       "path": "ContentInfo/dcdesigns-aircraft-concorde/Thumbnail.jpg",
       "size": 44745,
       "date": 132933442420000000
-    },
-    {
-      "path": "ContentInfo/dcdesigns-aircraft-concorde/userinfo.txt",
-      "size": 86,
-      "date": 134032628190313497
-    },
-    {
-      "path": "ContentInfo/dcdesigns-aircraft-concorde/version.txt",
-      "size": 7,
-      "date": 134032628190247679
     },
     {
       "path": "Documents/Concorde/Changelog.txt",
@@ -457,8 +442,8 @@
     },
     {
       "path": "html_ui/Pages/VCockpit/Instruments/Airliners/Concorde/CDU/A320_Neo_CDU_MainDisplay.js",
-      "size": 114096,
-      "date": 134035463374270590
+      "size": 116488,
+      "date": 134036947275196203
     },
     {
       "path": "html_ui/Pages/VCockpit/Instruments/Airliners/Concorde/CDU/A320_Neo_CDU_MainDisplay_.js",
@@ -1812,8 +1797,8 @@
     },
     {
       "path": "ModelBehaviorDefs/Concorde/DC_Designs_Instruments.xml",
-      "size": 137781,
-      "date": 134035440126477917
+      "size": 137779,
+      "date": 134036155364006511
     },
     {
       "path": "SimObjects/Airplanes/dcdesigns-aircraft-concorde/ai.cfg",
@@ -1897,8 +1882,8 @@
     },
     {
       "path": "SimObjects/Airplanes/dcdesigns-aircraft-concorde/Checklist/Checklist.xml",
-      "size": 50349,
-      "date": 134035511136849770
+      "size": 47811,
+      "date": 134010902247542219
     },
     {
       "path": "SimObjects/Airplanes/dcdesigns-aircraft-concorde/Checklist/Library.xml",
@@ -1942,8 +1927,8 @@
     },
     {
       "path": "SimObjects/Airplanes/dcdesigns-aircraft-concorde/model/dcdesigns_interior.xml",
-      "size": 836306,
-      "date": 134035460355817472
+      "size": 838735,
+      "date": 134036024605714110
     },
     {
       "path": "SimObjects/Airplanes/dcdesigns-aircraft-concorde/model/DCD_Concorde_021122_MSFS.bin",
