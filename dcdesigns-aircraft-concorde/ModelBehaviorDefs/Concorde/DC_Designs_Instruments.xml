@@ -1,0 +1,3838 @@
+<ModelBehaviors>
+<Include Path="Asobo\Generic\Animations.xml"/>
+<Template Name="Needle_Altitude_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ALT_NeedleAction</ANIM_NAME>
+    <PART_ID>ALT_NeedleAction</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:INDICATED ALTITUDE, feet) 10 / 100 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Co-Pilot_Needle_Altitude_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ALT_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <PART_ID>ALT_FO</PART_ID>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:INDICATED ALTITUDE, feet) 10 / 100 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_Airspeed">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ASI_NeedleAction</ANIM_NAME>
+    <NODE_NAME>ASI_needle</NODE_NAME>
+    <PART_ID>ASI_needle</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:AIRSPEED INDICATED, knots) 6 /</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="WSO_Needle_Airspeed">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ASI_Needle_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <PART_ID>ASI_Needle_FO</PART_ID>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:AIRSPEED INDICATED, knots) 6 /</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Pilot_Backup_Airspeed">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Airspeed_BAction</ANIM_NAME>
+    <PART_ID>Airspeed_B</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:AIRSPEED INDICATED, knots) 6 /</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Needle_Fuel">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FuelNeedleAction</ANIM_NAME>
+    <PART_ID>FuelNeedleAction</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK TOTAL QUANTITY, pounds)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_Fuel_Flow_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FuelFlowAction</ANIM_NAME>
+    <PART_ID>FuelFlowAction</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG1 FUEL FLOW PPH, pounds per hour) 50 /</ANIM_CODE>
+    <ANIM_LAG>50</ANIM_LAG>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_Fuel_Flow_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FuelFlowAction2</ANIM_NAME>
+    <PART_ID>FuelFlowAction2</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG2 FUEL FLOW PPH, pounds per hour) 50 /</ANIM_CODE>
+    <ANIM_LAG>50</ANIM_LAG>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_Clock_Hour">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Clock_hourAction</ANIM_NAME>
+    <ANIM_LENGTH>120</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(E:LOCAL TIME, hour) 12 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_Clock_Minutes">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ClockMinutesAction</ANIM_NAME>
+    <ANIM_LENGTH>60</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(E:LOCAL TIME, minute) flr 60 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_Clock_Seconds">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ClockSecondsAction</ANIM_NAME>
+    <ANIM_LENGTH>60</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(E:LOCAL TIME, second) flr 60 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Stick_ForeAFT">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Stick_ForeAft_Action</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>YOKE Y POSITION</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Stick_LR">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Stick_LR_Action</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>YOKE X POSITION</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="XPONDR_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>XPONDR1Action</ANIM_NAME>
+    <ANIM_LENGTH>70</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TRANSPONDER CODE:1, number) 1000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="XPONDR_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>XPONDR2Action</ANIM_NAME>
+    <ANIM_LENGTH>70</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TRANSPONDER CODE:1, number) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="XPONDR_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>XPONDR3Action</ANIM_NAME>
+    <ANIM_LENGTH>70</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TRANSPONDER CODE:1, number) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="XPONDR_4">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>XPONDR4Action</ANIM_NAME>
+    <ANIM_LENGTH>70</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TRANSPONDER CODE:1, number) 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_VSI">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VSI_Indicator</ANIM_NAME>
+    <PART_ID>VSI_Indicator</PART_ID>
+    <ANIM_LAG>0</ANIM_LAG>
+    <ANIM_LENGTH>120</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:VERTICAL SPEED, feet per minute) 100 / 60 +</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="FO_TCAS_VSI">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FO_TCAS_NEEDLE</ANIM_NAME>
+    <PART_ID>FO_TCAS_NEEDLE</PART_ID>
+    <ANIM_LENGTH>120</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:VERTICAL SPEED, feet per minute) 100 / 60 +</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="PILOT_TCAS_NEEDLE">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>PILOT_TCAS_NEEDLE</ANIM_NAME>
+    <ANIM_LENGTH>120</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:VERTICAL SPEED, feet per minute) 100 / 60 +</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Whiskey_Compass">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>WhiskeycompassAction</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:WISKEY COMPASS INDICATION DEGREES, degree)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Turn_Coordinator">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Turn_NeedleAction</ANIM_NAME>
+    <ANIM_LENGTH>40</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:Delta heading rate, rpm) 1 + 0 max 2 min 20 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Needle_Bank">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Needle_BankAction</ANIM_NAME>
+    <ANIM_LENGTH>50</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:Turn coordinator ball, position) 25 * 25 +</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="Cylinder_Kohlsman">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Cylinder_KohlsmanAction</ANIM_NAME>
+    <ANIM_LENGTH>340</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:KOHLSMAN SETTING HG, inHg) 28.1 - 100 * 0 max 340 min</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Needle_MACH">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Needle</ANIM_NAME>
+    <PART_ID>Mach_Needle</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 50 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Needle_MACH_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Needle_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 50 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Needle_AOA">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>AoA_Indicator</ANIM_NAME>
+    <PART_ID>AoA_Indicator</PART_ID>
+    <ANIM_LENGTH>50</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:SIM ON GROUND, Bool) ! if{ (A:INCIDENCE ALPHA, degrees) 2 * } els{ 0 }</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="Needle_CG">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Needle_CG</ANIM_NAME>
+    <PART_ID>Needle_CG</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:CG PERCENT, percent) 50 max 61 min 50 - 9.090909 *</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="DCD_MACH_COG_NEEDLE">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_CoG_Needle</ANIM_NAME>
+    <PART_ID>Mach_CoG_Needle</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>(A:CG PERCENT, percent) 50 max 61 min 50 - 9.090909 *</ANIM_CODE>
+    <ANIM_LAG>50</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="Compass_Disc_Inner">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>CompassdiscInnerAction</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) ! if{
+		    (L:Dev_HSI, Bool) ! if{
+				(A:NAV HAS LOCALIZER:1, Bool) if{ 
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } } 
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) } 
+				}					
+				(A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) } 
+		    }
+		(L:Dev_HSI, Bool) if{
+				(A:NAV HAS LOCALIZER:2, Bool) if{
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } } 
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) } 
+				}
+				(A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) } 
+			}
+	  }
+      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+
+<!-- <Template Name="CDI_Needle">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>CDI_needleAction</ANIM_NAME>
+    <ANIM_LENGTH>254</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) ! if{
+			(A:AUTOPILOT NAV SELECTED, number) 1 == if{
+			(A:NAV CDI:1, Number) 127 + }
+			(A:AUTOPILOT NAV SELECTED, number) 2 == if{
+			(A:NAV CDI:2, Number) 127 + }
+      }
+      (L:GPS_DRIVES_NAV, Bool) if{ 
+			(A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
+	   }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template> -->
+
+<Template Name="CDI_Needle">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>CDI_needleAction</ANIM_NAME>
+    <ANIM_LENGTH>254</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) ! if{
+        (L:Dev_HSI, Bool) !
+        if{
+          (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) (A:NAV HAS LOCALIZER:1, Bool) &amp;
+          if{
+            (A:NAV CDI:1, Number) - 127 + 
+          }
+          els{
+            (A:NAV CDI:1, Number) 127 + 
+          }
+        }
+        (L:Dev_HSI, Bool)
+        if{
+          (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) (A:NAV HAS LOCALIZER:2, Bool) &amp;
+          if{
+            (A:NAV CDI:2, Number) - 127 + 
+          }
+          els{
+            (A:NAV CDI:2, Number) 127 + 
+          }
+        }
+      }
+      (L:GPS_DRIVES_NAV, Bool) if{ 
+			(A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
+	   }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="CDI_Needle_ADI">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>CDI_needleAction</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) ! if{
+        (L:Dev_HSI, Bool) !
+        if{
+          (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) (A:NAV HAS LOCALIZER:1, Bool) &amp;
+          if{
+            (A:NAV CDI:1, Number) - 127 + 
+          }
+          els{
+            (A:NAV CDI:1, Number) 127 + 
+          }
+        }
+        (L:Dev_HSI, Bool)
+        if{
+          (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) (A:NAV HAS LOCALIZER:2, Bool) &amp;
+          if{
+            (A:NAV CDI:2, Number) - 127 + 
+          }
+          els{
+            (A:NAV CDI:2, Number) 127 + 
+          }
+        }
+      }
+      (L:GPS_DRIVES_NAV, Bool) if{ 
+			(A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
+	   }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="GSI_Needle1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>GSI_needle_horizon</ANIM_NAME>
+    <ANIM_LENGTH>254</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>
+      (L:Dev_HSI, Bool) ! if{
+      (A:NAV GSI:1, Number) 127 + }
+      (L:Dev_HSI, Bool) if{
+      (A:NAV GSI:2, Number) 127 + }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="GSI_Needle2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>GSI_needle_horizon_B</ANIM_NAME>
+    <ANIM_LENGTH>254</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>
+      (L:Dev_HSI, Bool) ! if{
+      (A:NAV GSI:1, Number) 127 + }
+      (L:Dev_HSI, Bool) if{
+      (A:NAV GSI:2, Number) 127 + }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="NAV1_Radial">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR_NEEDLE</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV RELATIVE BEARING TO STATION:1, degrees)</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="NAV2_Radial">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR2_NEEDLEAction</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV RELATIVE BEARING TO STATION:2, degrees)</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<!-- <Template Name="ADF1_Radial"> -->
+<!-- <DefaultTemplateParameters> -->
+<!-- <ANIM_NAME>ADF_NEEDLE</ANIM_NAME> -->
+<!-- <ANIM_LENGTH>360</ANIM_LENGTH> -->
+<!-- </DefaultTemplateParameters> -->
+<!-- <UseTemplate Name="ASOBO_GT_Anim_Code"> -->
+<!-- <INVERT_ANIM>True</INVERT_ANIM> -->
+<!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+<!-- <ANIM_CODE>(A:ADF RADIAL MAG:1, degrees) 180 +</ANIM_CODE> -->
+<!-- <ANIM_LAG>200</ANIM_LAG> -->
+<!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="ADF2_Radial"> -->
+<!-- <DefaultTemplateParameters> -->
+<!-- <ANIM_NAME>ADF2_NEEDLE</ANIM_NAME> -->
+<!-- <ANIM_LENGTH>360</ANIM_LENGTH> -->
+<!-- </DefaultTemplateParameters> -->
+<!-- <UseTemplate Name="ASOBO_GT_Anim_Code"> -->
+<!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+<!-- <ANIM_CODE>(A:ADF RADIAL MAG:2, degree) 180 +</ANIM_CODE> -->
+<!-- <ANIM_LAG>200</ANIM_LAG> -->
+<!-- </UseTemplate> -->
+<!-- </Template> -->
+
+
+<Template Name="NAV1_Radial_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR_NEEDLE_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV RELATIVE BEARING TO STATION:1, degrees)</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="NAV2_Radial_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR2_NEEDLE_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV RELATIVE BEARING TO STATION:2, degrees)</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<!-- <Template Name="ADF1_Radial_FO"> -->
+<!-- <DefaultTemplateParameters> -->
+<!-- <ANIM_NAME>ADF_NEEDLE_FO</ANIM_NAME> -->
+<!-- <ANIM_LENGTH>360</ANIM_LENGTH> -->
+<!-- </DefaultTemplateParameters> -->
+<!-- <UseTemplate Name="ASOBO_GT_Anim_Code"> -->
+<!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+<!-- <ANIM_CODE>(A:ADF RADIAL MAG:1, degrees) 180 +</ANIM_CODE> -->
+<!-- <ANIM_LAG>200</ANIM_LAG> -->
+<!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="ADF2_Radial_FO"> -->
+<!-- <DefaultTemplateParameters> -->
+<!-- <ANIM_NAME>ADF2_NEEDLE_FO</ANIM_NAME> -->
+<!-- <ANIM_LENGTH>360</ANIM_LENGTH> -->
+<!-- </DefaultTemplateParameters> -->
+<!-- <UseTemplate Name="ASOBO_GT_Anim_Code"> -->
+<!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+<!-- <ANIM_CODE>(A:ADF RADIAL MAG:2, degrees) 180 +</ANIM_CODE> -->
+<!-- <ANIM_LAG>200</ANIM_LAG> -->
+<!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<Template Name="Compass_Disc">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>CompassDisc_Action</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) if{ (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES TRUE, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND TRUE TRACK, degree) } }
+      els{ (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES MAGNETIC, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND MAGNETIC TRACK, degree) } }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+<Template Name="Heading_Bug">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>HEADING_BUG</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:COMP_HSI, Bool) if{ (L:HDG_AP_VALUE2, Degrees) } els{ (L:HDG_AP_VALUE, Degrees) }</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+<Template Name="VOR_FACE">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR_FACE</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES MAGNETIC, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND MAGNETIC TRACK, degree) }</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="ADF_FACE">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ADF_FACE</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES MAGNETIC, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND MAGNETIC TRACK, degree) }</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="VOR_FACE_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR_FACE_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES MAGNETIC, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND MAGNETIC TRACK, degree) }</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="ADF_FACE_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ADF_FACE_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES MAGNETIC, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND MAGNETIC TRACK, degree) }</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Drum_Altitude_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>drum_altitude_ten</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;= 
+	    if{ (A:INDICATED ALTITUDE:0, feet) 10 10 / / 100 % }
+      els{ (A:INDICATED ALTITUDE:0, feet) 10 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <!-- <ANIM_LAG>75</ANIM_LAG> -->
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+<Template Name="Drum_Altitude_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>drum_altitude_hundred</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;= 
+	    if{ 
+        (A:INDICATED ALTITUDE:0, feet) 100 % 90 &gt;
+        if{ (A:INDICATED ALTITUDE:0, feet) 100 10 / / 100 % 10 / flr 10 * (A:INDICATED ALTITUDE:0, feet) 10 % + } 
+        els{ (A:INDICATED ALTITUDE:0, feet) 100 10 / / 100 % 10 / flr 10 * }
+      }
+      els{ (A:INDICATED ALTITUDE:0, feet) 100 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Altitude_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>drum_altitude_thousand</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;=
+      if{ 
+        (A:INDICATED ALTITUDE:0, feet) 1000 % 990 &gt; 
+        if{ (A:INDICATED ALTITUDE:0, feet) 1000 10 / / 100 % 10 / flr 10 * (A:INDICATED ALTITUDE:0, feet) 10 % + } 
+        els{ (A:INDICATED ALTITUDE:0, feet) 1000 10 / / 100 % 10 / flr 10 * } 
+      }
+      els{ (A:INDICATED ALTITUDE:0, feet) 1000 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Altitude_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ALT_DRUM_10000Action_10000_FEET</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;=
+      if{ 
+        (A:INDICATED ALTITUDE:0, feet) 10000 % 9990 &gt;
+        if{ (A:INDICATED ALTITUDE:0, feet) 10000 10 / / 100 % 10 / flr 10 * (A:INDICATED ALTITUDE:0, feet) 10 % + } 
+        els{ (A:INDICATED ALTITUDE:0, feet) 10000 10 / / 100 % 10 / flr 10 * } 
+      }
+      els{ (A:INDICATED ALTITUDE:0, feet) 10000 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+<Template Name="Drum_Altitude_10_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>drum_altitude_ten_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;= 
+	    if{ (A:INDICATED ALTITUDE:0, feet) 10 10 / / 100 % }
+      els{ (A:INDICATED ALTITUDE:0, feet) 10 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <!-- <ANIM_LAG>50</ANIM_LAG> -->
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+<Template Name="Drum_Altitude_100_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>drum_altitude_hundred_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;= 
+	    if{ 
+        (A:INDICATED ALTITUDE:0, feet) 100 % 90 &gt;
+        if{ (A:INDICATED ALTITUDE:0, feet) 100 10 / / 100 % 10 / flr 10 * (A:INDICATED ALTITUDE:0, feet) 10 % + } 
+        els{ (A:INDICATED ALTITUDE:0, feet) 100 10 / / 100 % 10 / flr 10 * }
+      }
+      els{ (A:INDICATED ALTITUDE:0, feet) 100 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <!-- <ANIM_LAG>50</ANIM_LAG> -->
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Altitude_1000_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>drum_altitude_thousand_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;=
+      if{ 
+        (A:INDICATED ALTITUDE:0, feet) 1000 % 990 &gt; 
+        if{ (A:INDICATED ALTITUDE:0, feet) 1000 10 / / 100 % 10 / flr 10 * (A:INDICATED ALTITUDE:0, feet) 10 % + } 
+        els{ (A:INDICATED ALTITUDE:0, feet) 1000 10 / / 100 % 10 / flr 10 * } 
+      }
+      els{ (A:INDICATED ALTITUDE:0, feet) 1000 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <!-- <ANIM_LAG>15</ANIM_LAG> -->
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Altitude_10000_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ALT_DRUM_10000Action_10000_FEET_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_CODE>
+      (A:INDICATED ALTITUDE:0, feet) 0 &gt;=
+      if{ 
+        (A:INDICATED ALTITUDE:0, feet) 10000 % 9990 &gt;
+        if{ (A:INDICATED ALTITUDE:0, feet) 10000 10 / / 100 % 10 / flr 10 * (A:INDICATED ALTITUDE:0, feet) 10 % + } 
+        els{ (A:INDICATED ALTITUDE:0, feet) 10000 10 / / 100 % 10 / flr 10 * } 
+      }
+      els{ (A:INDICATED ALTITUDE:0, feet) 10000 10 / / 100 % 100 + }
+    </ANIM_CODE>
+    <!-- <ANIM_LAG>15</ANIM_LAG> -->
+    <ANIM_WRAP>True</ANIM_WRAP>
+  </UseTemplate>
+</Template>
+
+<Template Name="DCD_MACH_GAUGE">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Gauge</ANIM_NAME>
+    <PART_ID>Mach_Gauge</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 50 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_MACH_GAUGE_PILOT">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>MACH_GAUGE_PILOT</ANIM_NAME>
+    <PART_ID>MACH_GAUGE_PILOT</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 50 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<!-- NAV DIALS -->
+<Template Name="DCD_NAV_DIAL_MHZ_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV_DIAL_MHZ_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:1, MHz) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV_DIAL_MHZ_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV_DIAL_MHZ_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:1, MHz) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV_DIAL_MHZ_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV_DIAL_MHZ_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:1, MHz) 1 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV_DIAL_KHZ_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV_DIAL_KHZ_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:1, KHz) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV_DIAL_KHZ_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV_DIAL_KHZ_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:1, KHz) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<!-- NAV2_DIALS -->
+<Template Name="DCD_NAV2_DIAL_MHZ_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV2_DIAL_MHZ_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:2, MHz) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV2_DIAL_MHZ_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV2_DIAL_MHZ_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:2, MHz) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV2_DIAL_MHZ_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV2_DIAL_MHZ_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:2, MHz) 1 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV2_DIAL_KHZ_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV2_DIAL_KHZ_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:2, KHz) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_NAV2_DIAL_KHZ_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>NAV2_DIAL_KHZ_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:NAV STANDBY FREQUENCY:2, KHz) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>		
+<!-- <Template Name="DRUM_Fuel_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_TENTHOUSAND</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template> -->
+<Template Name="DRUM_Fuel_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_TENTHOUSAND</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10000 / 10 % int 10 * (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 % + }
+      els{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_ONETHOUSAND</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 1000 % 990 &gt;
+      if{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 1000 / 10 % int 10 * (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 % + }
+      els{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_ONEHUNDRED</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 100 % 90 &gt;
+      if{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 100 / 10 % int 10 * (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 % + }
+      els{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_TEN</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_ONE</ANIM_NAME>
+    <PART_ID>FUEL_WEIGHT_KG_ONE</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_Consumption_1000">
+  <DefaultTemplateParameters>
+    <ID>1</ID>
+    <ANIM_NAME>FUEL_CONSUMED_ENG#ID#_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 10000 % 9990 &gt;
+      if{ (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 10000 / 10 % int 10 * (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 10 % + }
+      els{ (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_Consumption_100">
+  <DefaultTemplateParameters>
+    <ID>1</ID>
+    <ANIM_NAME>FUEL_CONSUMED_ENG#ID#_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 1000 % 990 &gt;
+      if{ (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 1000 / 10 % int 10 * (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 10 % + }
+      els{ (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_Consumption_10">
+  <DefaultTemplateParameters>
+    <ID>1</ID>
+    <ANIM_NAME>FUEL_CONSUMED_ENG#ID#_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 100 % 90 &gt;
+      if{ (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 100 / 10 % int 10 * (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 10 % + }
+      els{ (A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DRUM_Fuel_Consumption_1">
+  <DefaultTemplateParameters>
+    <ID>1</ID>
+    <ANIM_NAME>FUEL_CONSUMED_ENG#ID#_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:GENERAL ENG FUEL USED SINCE START:#ID#, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<!-- (A:GENERAL ENG FUEL USED SINCE START, kilograms) -->
+<Template Name="DCD_HDG_DIAL_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>HDG_DrumA</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:HDG_AP_VALUE, Degrees) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_HDG_DIAL_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>HDG_DrumB</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:HDG_AP_VALUE, Degrees) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_HDG_DIAL_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>HDG_DrumC</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:HDG_AP_VALUE, Degrees) 1 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_HDG_DIAL_100R">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_DrumA</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:HDG_AP_VALUE2, Degrees) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_HDG_DIAL_10R">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_DrumB</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:HDG_AP_VALUE2, Degrees) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_HDG_DIAL_1R">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_DrumC</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:HDG_AP_VALUE2, Degrees) 1 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_IAS_DIAL_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>AT_DrumAAction</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:IAS_AP_VALUE, Knots) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_IAS_DIAL_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>AT_DrumBAction</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:IAS_AP_VALUE, Knots) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_IAS_DIAL_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>AT_DrumBAction</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:IAS_AP_VALUE, Knots) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_IAS_DIAL_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>AT_DrumCAction</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:IAS_AP_VALUE, Knots) 1 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_CDI_DIAL_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VS_DrumA</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) ! if{
+      (A:NAV HAS LOCALIZER:1, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } 100 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) 100 / 10 % int 10 * } }
+      (A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) 100 / 10 % int 10 * } }
+      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DCD_CDI_DIAL_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VS_DrumB</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) ! if{
+      (A:NAV HAS LOCALIZER:1, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } 10 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) 10 / 10 % int 10 * } }
+      (A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) 10 / 10 % int 10 * } }
+      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DCD_CDI_DIAL_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VS_DrumC</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV, Bool) ! if{
+      (A:NAV HAS LOCALIZER:1, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } 1 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) 1 / 10 % int 10 * } }
+      (A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) 1 / 10 % int 10 * } }
+      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 1 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DCD_CDI2_DIAL_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VS_DrumA_RIGHT</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV2, Bool) ! if{
+      (A:NAV HAS LOCALIZER:2, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } 100 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) 100 / 10 % int 10 * } }
+      (A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) 100 / 10 % int 10 * } }
+      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DCD_CDI2_DIAL_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VS_DrumB_RIGHT</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV2, Bool) ! if{
+      (A:NAV HAS LOCALIZER:2, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } 10 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) 10 / 10 % int 10 * } }
+      (A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) 10 / 10 % int 10 * } }
+      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DCD_CDI2_DIAL_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VS_DrumC_RIGHT</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV2, Bool) ! if{
+      (A:NAV HAS LOCALIZER:2, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } 1 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) 1 / 10 % int 10 * } }
+      (A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) 1 / 10 % int 10 * } }
+      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 1 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DCD_AP_SEL_ALT_DIAL_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>APALT_DrumA</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:ALT_AP_VALUE, feet) 10000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_AP_SEL_ALT_DIAL_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>APALT_DrumB</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:ALT_AP_VALUE, feet) 1000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_AP_SEL_ALT_DIAL_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>APALT_DrumC</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:ALT_AP_VALUE, feet) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="DCD_AP_SEL_ALT_DIAL_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>APALT_DrumD</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:ALT_AP_VALUE, feet) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="RAMP_ENG1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>RAMP_ENG1</ANIM_NAME>
+    <PART_ID>RAMP_ENG1</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:RAMPS_POSITION1, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="RAMP_ENG2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>RAMP_ENG2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:RAMPS_POSITION2, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="RAMP_ENG3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>RAMP_ENG3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:RAMPS_POSITION3, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="RAMP_ENG4">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>RAMP_ENG4</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:RAMPS_POSITION4, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="SPILL_ENG1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>SPILL_ENG1</ANIM_NAME>
+    <PART_ID>SPILL_ENG1</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:SPILL_POSITION1, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="SPILL_ENG2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>SPILL_ENG2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:SPILL_POSITION2, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="SPILL_ENG3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>SPILL_ENG3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:SPILL_POSITION3, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="SPILL_ENG4">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>SPILL_ENG4</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>20</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>(L:SPILL_POSITION4, Percent)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_11_LOAD_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_LOAD_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_11_LOAD, kilogram) 10000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_11_LOAD_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_LOAD_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_11_LOAD, kilogram) 1000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_11_LOAD_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_LOAD_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_11_LOAD, kilogram) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_11_LOAD_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_LOAD_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_11_LOAD, kilogram) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_11_LOAD_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_LOAD_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_11_LOAD, kilogram) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_9_LOAD_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_LOAD_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_9_LOAD, kilogram) 10000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_9_LOAD_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_LOAD_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_9_LOAD, kilogram) 1000 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_9_LOAD_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_LOAD_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_9_LOAD, kilogram) 100 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_9_LOAD_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_LOAD_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_9_LOAD, kilogram) 10 / 10 % int 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+<Template Name="TANK_9_LOAD_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_LOAD_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:TANK_9_LOAD, kilogram) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Needle_GForce">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>G_Indicator</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:G FORCE, GForce) 10 * 20 +</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_Fuel_10000_ENG">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_TENTHOUSAND_ENG</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10000 / 10 % int 10 * (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 % + }
+      els{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_Fuel_1000_ENG">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_ONETHOUSAND_ENG</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 1000 % 990 &gt;
+      if{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 1000 / 10 % int 10 * (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 % + }
+      els{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_Fuel_100_ENG">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_ONEHUNDRED_ENG</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 100 % 90 &gt;
+      if{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 100 / 10 % int 10 * (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 % + }
+      els{ (A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_Fuel_10_ENG">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_TEN_ENG</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_Fuel_1_ENG">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_WEIGHT_KG_ONE_ENG</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUEL TOTAL QUANTITY WEIGHT, kilograms) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Compass_Disc_Inner_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Compass_disc_Inner_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV2, Bool) ! if{
+		    (L:Dev_HSI_FO, Bool) ! if{
+				(A:NAV HAS LOCALIZER:1, Bool) if{ 
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } } 
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) } 
+				}					
+				(A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) } 
+		    }
+		(L:Dev_HSI_FO, Bool) if{
+				(A:NAV HAS LOCALIZER:2, Bool) if{
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } } 
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) } 
+				}
+				(A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) } 
+			}
+	  }
+      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="CDI_Needle_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>CDI_Needle_FO</ANIM_NAME>
+    <PART_ID>CDI_Needle_FO</PART_ID>
+    <ANIM_LENGTH>254</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV2, Bool) ! if{
+        (L:Dev_HSI_FO, Bool) !
+        if{
+          (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) (A:NAV HAS LOCALIZER:1, Bool) &amp;
+          if{
+            (A:NAV CDI:1, Number) - 127 + 
+          }
+          els{
+            (A:NAV CDI:1, Number) 127 + 
+          }
+        }
+        (L:Dev_HSI_FO, Bool)
+        if{
+          (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) (A:NAV HAS LOCALIZER:2, Bool) &amp;
+          if{
+            (A:NAV CDI:2, Number) - 127 + 
+          }
+          els{
+            (A:NAV CDI:2, Number) 127 + 
+          }
+        }
+      }
+      (L:GPS_DRIVES_NAV2, Bool) if{ 
+			(A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
+	   }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="Heading_Bug_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>HEADING_BUG_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(L:COMP_HSI_FO, Bool) if{ (L:HDG_AP_VALUE2, Degrees) } els{ (L:HDG_AP_VALUE, Degrees) }</ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="Compass_Disc_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Compass_disc_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (L:GPS_DRIVES_NAV2, Bool) if{ (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES TRUE, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND TRUE TRACK, degree) } }
+      els{ (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) ! if{ (A:PLANE HEADING DEGREES MAGNETIC, degree) } (L:XMLVAR_TRK_FPA_MODE_ACTIVE, Bool) if{ (A:GPS GROUND MAGNETIC TRACK, degree) } }
+    </ANIM_CODE>
+    <ANIM_LAG>200</ANIM_LAG>
+  </UseTemplate>
+</Template>
+
+<Template Name="VOR_COMPASS">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR_FACE_PILOT</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:WISKEY COMPASS INDICATION DEGREES, degree)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="VOR_COMPASS_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>VOR_FACE_PILOT_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:WISKEY COMPASS INDICATION DEGREES, degree)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="ADF_COMPASS">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ADF_FACE_PILOT</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:WISKEY COMPASS INDICATION DEGREES, degree)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="ADF_COMPASS_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>ADF_FACE_PILOT_FO</ANIM_NAME>
+    <ANIM_LENGTH>360</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:WISKEY COMPASS INDICATION DEGREES, degree)</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<!-- <Template Name="Brake_Pressure_Left"> -->
+<!-- <DefaultTemplateParameters> -->
+<!-- <ANIM_NAME>BRAKE_PSI_GAUGE_LEFT</ANIM_NAME> -->
+<!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+<!-- </DefaultTemplateParameters> -->
+<!-- <UseTemplate Name="ASOBO_GT_Anim_Code"> -->
+<!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+<!-- <ANIM_CODE>(A:BRAKE INDICATOR, position) 1000 &gt; if{ 100 } els{ 0 }</ANIM_CODE> -->
+<!-- <ANIM_LAG>200</ANIM_LAG> -->
+<!-- </UseTemplate> -->
+<!-- </Template> -->
+
+
+<!-- <Template Name="Brake_Pressure_Right"> -->
+<!-- <DefaultTemplateParameters> -->
+<!-- <ANIM_NAME>BRAKE_PSI_GAUGE_RIGHT</ANIM_NAME> -->
+<!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+<!-- </DefaultTemplateParameters> -->
+<!-- <UseTemplate Name="ASOBO_GT_Anim_Code"> -->
+<!-- <ANIM_WRAP>True</ANIM_WRAP> -->
+<!-- <ANIM_CODE>(A:BRAKE INDICATOR, position) 1000 &gt; if{ 100 } els{ 0 }</ANIM_CODE> -->
+<!-- <ANIM_LAG>200</ANIM_LAG> -->
+<!-- </UseTemplate> -->
+
+<Template Name="DRUM_IAS_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>IAS_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED INDICATED, Knots) 100 % 99 &gt; 
+      if{ (A:AIRSPEED INDICATED, Knots) 100 / 10 % int 10 * (A:AIRSPEED INDICATED, Knots) 1 % 10 * + }
+      els{ (A:AIRSPEED INDICATED, Knots) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DRUM_IAS_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>IAS_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED INDICATED, Knots) 10 % 9 &gt; 
+      if{ (A:AIRSPEED INDICATED, Knots) 10 / 10 % int 10 * (A:AIRSPEED INDICATED, Knots) 1 % 10 * + } 
+      els{ (A:AIRSPEED INDICATED, Knots) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DRUM_IAS_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>IAS_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:AIRSPEED INDICATED, Knots) 0.1 / 100 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_IAS_100_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>IAS_DRUM_1_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED INDICATED, Knots) 100 % 99 &gt; 
+      if{ (A:AIRSPEED INDICATED, Knots) 100 / 10 % int 10 * (A:AIRSPEED INDICATED, Knots) 1 % 10 * + }
+      els{ (A:AIRSPEED INDICATED, Knots) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DRUM_IAS_10_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>IAS_DRUM_2_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED INDICATED, Knots) 10 % 9 &gt; 
+      if{ (A:AIRSPEED INDICATED, Knots) 10 / 10 % int 10 * (A:AIRSPEED INDICATED, Knots) 1 % 10 * + } 
+      els{ (A:AIRSPEED INDICATED, Knots) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DRUM_IAS_1_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>IAS_DRUM_3_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:AIRSPEED INDICATED, Knots) 0.1 / 100 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Mach_Disc">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Disc</ANIM_NAME>
+    <PART_ID>Mach_Disc</PART_ID>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <!-- mach disc follows airspeed needle, and then have mach values offset from it -->
+    <!-- <ANIM_CODE>
+      (L:HDG_AP_VALUE, Degrees)
+    </ANIM_CODE> -->
+    <ANIM_CODE>
+      (A:AIRSPEED INDICATED, knots) 225 &lt; if{
+        (A:AIRSPEED MACH, Mach) 0.2 &lt; if{
+          (A:AIRSPEED MACH, Mach) 30 *
+        }
+        els{
+          (A:AIRSPEED MACH, Mach) 0.6 &lt; if{
+            (A:AIRSPEED MACH, Mach) 0.2 - 40 * 6 +
+          }
+        }
+      }
+
+      els{
+        (A:AIRSPEED INDICATED, knots) 575 &lt; if{
+          (A:AIRSPEED INDICATED, knots) 400 &lt; if{
+            (A:AIRSPEED INDICATED, knots) 225 - 7 /
+          }
+          els{
+            (A:AIRSPEED INDICATED, knots) 400 - 175 17 / / 25 +
+          }
+        }
+        els{
+          42
+        }
+        -
+        (A:AIRSPEED MACH, Mach) 0.2 &lt; if{
+          (A:AIRSPEED MACH, Mach) 30 *
+        }
+        els{
+          (A:AIRSPEED MACH, Mach) 0.6 &lt; if{
+            (A:AIRSPEED MACH, Mach) 0.2 - 40 * 6 +
+          }
+          els{
+            (A:AIRSPEED MACH, Mach) 0.7 &lt; if{
+              (A:AIRSPEED MACH, Mach) 0.6 - 90 * 22 +
+            }
+            els{
+              (A:AIRSPEED MACH, Mach) 1.0 &lt; if{
+                (A:AIRSPEED MACH, Mach) 0.7 - 140 3 / * 31 +
+              }
+              els{
+                (A:AIRSPEED MACH, Mach) 1.4 &lt; if{
+                  (A:AIRSPEED MACH, Mach) 1.0 - 37.5 * 45 +
+                }
+                els{
+                  (A:AIRSPEED MACH, Mach) 1.6 &lt; if{
+                    (A:AIRSPEED MACH, Mach) 1.4 - 30 * 60 +
+                  }
+                  els{
+                    (A:AIRSPEED MACH, Mach) 1.8 &lt; if{
+                      (A:AIRSPEED MACH, Mach) 1.6 - 20 * 66 +
+                    }
+                    els{
+                      (A:AIRSPEED MACH, Mach) 1.8 - 150 7 / * 70 +
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        +
+      }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<!-- ENGINE GAUGE DRUMS -->
+
+<Template Name="DRUM_N1_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N11_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:1, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N1:1, percent) 100 / 10 % int 10 * (A:TURB ENG N1:1, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:1, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N1_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N11_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:1, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N1:1, percent) 10 / 10 % int 10 * (A:TURB ENG N1:1, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:1, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N1_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N11_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N1:1, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N12_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N12_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:2, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N1:2, percent) 100 / 10 % int 10 * (A:TURB ENG N1:2, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:2, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N12_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N12_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:2, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N1:2, percent) 10 / 10 % int 10 * (A:TURB ENG N1:2, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:2, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N12_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N12_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N1:2, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DRUM_N13_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N13_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:3, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N1:3, percent) 100 / 10 % int 10 * (A:TURB ENG N1:3, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:3, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N13_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N13_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:3, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N1:3, percent) 10 / 10 % int 10 * (A:TURB ENG N1:3, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:3, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N13_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N13_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N1:3, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DRUM_N14_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N14_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:4, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N1:4, percent) 100 / 10 % int 10 * (A:TURB ENG N1:4, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:4, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N14_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N14_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N1:4, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N1:4, percent) 10 / 10 % int 10 * (A:TURB ENG N1:4, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N1:4, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N14_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N14_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N1:4, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="DRUM_N21_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N21_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:1, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N2:1, percent) 100 / 10 % int 10 * (A:TURB ENG N2:1, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:1, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N21_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N21_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:1, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N2:1, percent) 10 / 10 % int 10 * (A:TURB ENG N2:1, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:1, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N21_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N21_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N2:1, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N22_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N22_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:2, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N2:2, percent) 100 / 10 % int 10 * (A:TURB ENG N2:2, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:2, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N22_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N22_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:2, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N2:2, percent) 10 / 10 % int 10 * (A:TURB ENG N2:2, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:2, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N22_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N22_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N2:2, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N23_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N23_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:3, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N2:3, percent) 100 / 10 % int 10 * (A:TURB ENG N2:3, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:3, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N23_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N23_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:3, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N2:3, percent) 10 / 10 % int 10 * (A:TURB ENG N2:3, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:3, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N23_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N23_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N2:3, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N24_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N24_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:4, percent) 10 / 10 % 9.9 &gt;
+      if{ (A:TURB ENG N2:4, percent) 100 / 10 % int 10 * (A:TURB ENG N2:4, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:4, percent) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N24_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N24_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:TURB ENG N2:4, percent) 10 / 1 % 0.9 &gt;
+      if{ (A:TURB ENG N2:4, percent) 10 / 10 % int 10 * (A:TURB ENG N2:4, percent) 10 * 10 % + }
+      els{ (A:TURB ENG N2:4, percent) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DRUM_N24_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>N24_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:TURB ENG N2:4, percent) 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="FUEL_1_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_1_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:1, kilogram per second) 36 * 100 % 99 &gt;
+      if{ (A:ENG FUEL FLOW PPH:1, kilogram per second) 0.36 * 10 % int 10 * (A:ENG FUEL FLOW PPH:1, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:1, kilogram per second) 0.36 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_1_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_1_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:1, kilogram per second) 36 * 10 % 9 &gt;
+      if{ (A:ENG FUEL FLOW PPH:1, kilogram per second) 3.6 * 10 % int 10 * (A:ENG FUEL FLOW PPH:1, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:1, kilogram per second) 3.6 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_1_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_1_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG FUEL FLOW PPH:1, kilogram per second) 36 * 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_2_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_2_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:2, kilogram per second) 36 * 100 % 99 &gt;
+      if{ (A:ENG FUEL FLOW PPH:2, kilogram per second) 0.36 * 10 % int 10 * (A:ENG FUEL FLOW PPH:2, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:2, kilogram per second) 0.36 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_2_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_2_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:2, kilogram per second) 36 * 10 % 9 &gt;
+      if{ (A:ENG FUEL FLOW PPH:2, kilogram per second) 3.6 * 10 % int 10 * (A:ENG FUEL FLOW PPH:2, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:2, kilogram per second) 3.6 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_2_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_2_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG FUEL FLOW PPH:2, kilogram per second) 36 * 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_3_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_3_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:3, kilogram per second) 36 * 100 % 99 &gt;
+      if{ (A:ENG FUEL FLOW PPH:3, kilogram per second) 0.36 * 10 % int 10 * (A:ENG FUEL FLOW PPH:3, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:3, kilogram per second) 0.36 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_3_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_3_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:3, kilogram per second) 36 * 10 % 9 &gt;
+      if{ (A:ENG FUEL FLOW PPH:3, kilogram per second) 3.6 * 10 % int 10 * (A:ENG FUEL FLOW PPH:3, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:3, kilogram per second) 3.6 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_3_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_3_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG FUEL FLOW PPH:3, kilogram per second) 36 * 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_4_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_4_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:4, kilogram per second) 36 * 100 % 99 &gt;
+      if{ (A:ENG FUEL FLOW PPH:4, kilogram per second) 0.36 * 10 % int 10 * (A:ENG FUEL FLOW PPH:4, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:4, kilogram per second) 0.36 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_4_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_4_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG FUEL FLOW PPH:4, kilogram per second) 36 * 10 % 9 &gt;
+      if{ (A:ENG FUEL FLOW PPH:4, kilogram per second) 3.6 * 10 % int 10 * (A:ENG FUEL FLOW PPH:4, kilogram per second) 360 * 10 % + }
+      els{ (A:ENG FUEL FLOW PPH:4, kilogram per second) 3.6 * 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="FUEL_4_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>FUEL_4_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG FUEL FLOW PPH:4, kilogram per second) 36 * 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_1_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_1_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 100 % 99 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 100 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_1_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_1_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 10 % 9 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 10 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_1_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_1_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG EXHAUST GAS TEMPERATURE:1, Celsius) 1 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_2_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_2_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 100 % 99 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 100 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_2_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_2_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 10 % 9 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 10 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_2_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_2_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG EXHAUST GAS TEMPERATURE:2, Celsius) 1 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_3_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_3_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 100 % 99 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 100 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_3_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_3_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 10 % 9 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 10 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_3_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_3_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG EXHAUST GAS TEMPERATURE:3, Celsius) 1 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_4_DRUM_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_4_DRUM_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 100 % 99 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 100 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_4_DRUM_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_4_DRUM_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 10 % 9 &gt;
+      if{ (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 10 / 10 % int 10 * (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 1 % 10 * + }
+      els{ (A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 10 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="EGT_4_DRUM_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>EGT_4_DRUM_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:ENG EXHAUST GAS TEMPERATURE:4, Celsius) 1 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<!-- baro drum cpt -->
+
+
+<Template Name="Drum_Baro_1">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_1</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING HG:1, inHg) 100 * 1000 % 999 &gt;
+          if{ (A:KOHLSMAN SETTING HG:1, inHg) 10 / 10 % int 10 * (A:KOHLSMAN SETTING HG:1, inHg) 1000 * 10 % + }
+          els{ (A:KOHLSMAN SETTING HG:1, inHg) 10 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_2">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_2</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING HG:1, inHg) 100 * 100 % 99 &gt;
+          if{ (A:KOHLSMAN SETTING HG:1, inHg) 1 / 10 % int 10 * (A:KOHLSMAN SETTING HG:1, inHg) 1000 * 10 % + }
+          els{ (A:KOHLSMAN SETTING HG:1, inHg) 1 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_3">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_3</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING HG:1, inHg) 100 * 10 % 9 &gt;
+          if{ (A:KOHLSMAN SETTING HG:1, inHg) 0.1 / 10 % int 10 * (A:KOHLSMAN SETTING HG:1, inHg) 1000 * 10 % + }
+          els{ (A:KOHLSMAN SETTING HG:1, inHg) 0.1 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<Template Name="Drum_Baro_4">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_4</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>(A:KOHLSMAN SETTING HG:1, inHg) 0.001 / 100 %</ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<Template Name="Drum_Baro_1_Mb">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_1</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING MB:1, Millibars) 1000 % 999 &gt;
+          if{ (A:KOHLSMAN SETTING MB:1, Millibars) 1000 / 10 % int 10 * (A:KOHLSMAN SETTING MB:1, Millibars) 10 * 10 % + }
+          els{ (A:KOHLSMAN SETTING MB:1, Millibars) 1000 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_2_Mb">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_2</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING MB:1, Millibars) 100 % 99 &gt;
+          if{ (A:KOHLSMAN SETTING MB:1, Millibars) 100 / 10 % int 10 * (A:KOHLSMAN SETTING MB:1, Millibars) 10 * 10 % + }
+          els{ (A:KOHLSMAN SETTING MB:1, Millibars) 100 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_3_Mb">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_3</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING MB:1, Millibars) 10 % 9 &gt;
+          if{ (A:KOHLSMAN SETTING MB:1, Millibars) 10 / 10 % int 10 * (A:KOHLSMAN SETTING MB:1, Millibars) 10 * 10 % + }
+          els{ (A:KOHLSMAN SETTING MB:1, Millibars) 10 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<Template Name="Drum_Baro_4_Mb">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_4</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>(A:KOHLSMAN SETTING MB:1, Millibars) 0.1 / 100 %</ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<!--- FO -->
+
+<Template Name="Drum_Baro_1_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_1_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING HG:1, inHg) 100 * 1000 % 999 &gt;
+          if{ (A:KOHLSMAN SETTING HG:1, inHg) 10 / 10 % int 10 * (A:KOHLSMAN SETTING HG:1, inHg) 1000 * 10 % + }
+          els{ (A:KOHLSMAN SETTING HG:1, inHg) 10 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_2_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_2_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING HG:1, inHg) 100 * 100 % 99 &gt;
+          if{ (A:KOHLSMAN SETTING HG:1, inHg) 1 / 10 % int 10 * (A:KOHLSMAN SETTING HG:1, inHg) 1000 * 10 % + }
+          els{ (A:KOHLSMAN SETTING HG:1, inHg) 1 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_3_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_3_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING HG:1, inHg) 100 * 10 % 9 &gt;
+          if{ (A:KOHLSMAN SETTING HG:1, inHg) 0.1 / 10 % int 10 * (A:KOHLSMAN SETTING HG:1, inHg) 1000 * 10 % + }
+          els{ (A:KOHLSMAN SETTING HG:1, inHg) 0.1 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<Template Name="Drum_Baro_4_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_Baro_4_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>(A:KOHLSMAN SETTING HG:1, inHg) 0.001 / 100 %</ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<Template Name="Drum_Baro_1_Mb_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_1_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING MB:1, Millibars) 1000 % 999 &gt;
+          if{ (A:KOHLSMAN SETTING MB:1, Millibars) 1000 / 10 % int 10 * (A:KOHLSMAN SETTING MB:1, Millibars) 10 * 10 % + }
+          els{ (A:KOHLSMAN SETTING MB:1, Millibars) 1000 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_2_Mb_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_2_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING MB:1, Millibars) 100 % 99 &gt;
+          if{ (A:KOHLSMAN SETTING MB:1, Millibars) 100 / 10 % int 10 * (A:KOHLSMAN SETTING MB:1, Millibars) 10 * 10 % + }
+          els{ (A:KOHLSMAN SETTING MB:1, Millibars) 100 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+
+<Template Name="Drum_Baro_3_Mb_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_3_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>
+          (A:KOHLSMAN SETTING MB:1, Millibars) 10 % 9 &gt;
+          if{ (A:KOHLSMAN SETTING MB:1, Millibars) 10 / 10 % int 10 * (A:KOHLSMAN SETTING MB:1, Millibars) 10 * 10 % + }
+          els{ (A:KOHLSMAN SETTING MB:1, Millibars) 10 / 10 % int 10 * }
+        </ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<Template Name="Drum_Baro_4_Mb_FO">
+    <DefaultTemplateParameters>
+        <ANIM_NAME>Drum_BaroMB_4_FO</ANIM_NAME>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_LAG>200</ANIM_LAG>
+    </DefaultTemplateParameters>
+
+    <UseTemplate Name="ASOBO_GT_Anim_Code">
+        <ANIM_WRAP>True</ANIM_WRAP>
+        <ANIM_CODE>(A:KOHLSMAN SETTING MB:1, Millibars) 0.1 / 100 %</ANIM_CODE>
+    </UseTemplate>
+</Template>
+
+<!--  -->
+
+<Template Name="Mach_Drum_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Drum_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED MACH, Mach) 1 % 0.99 &gt; 
+      if{ (A:AIRSPEED MACH, Mach) 1 / 100 % int 10 * (A:AIRSPEED MACH, Mach) 0.01 % 1000 * + } 
+      els{ (A:AIRSPEED MACH, Mach) 1 / 100 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Mach_Drum_2">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Drum_2</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED MACH, Mach) 0.1 % 0.09 &gt; 
+      if{ (A:AIRSPEED MACH, Mach) 0.1 / 10 % int 10 * (A:AIRSPEED MACH, Mach) 0.01 % 1000 * + } 
+      els{ (A:AIRSPEED MACH, Mach) 0.1 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Mach_Drum_3">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Drum_3</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.001 / 100 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Mach_Drum_1_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Drum_1_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED MACH, Mach) 1 % 0.99 &gt; 
+      if{ (A:AIRSPEED MACH, Mach) 1 / 100 % int 10 * (A:AIRSPEED MACH, Mach) 0.01 % 1000 * + } 
+      els{ (A:AIRSPEED MACH, Mach) 1 / 100 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Mach_Drum_2_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Drum_2_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:AIRSPEED MACH, Mach) 0.1 % 0.09 &gt; 
+      if{ (A:AIRSPEED MACH, Mach) 0.1 / 10 % int 10 * (A:AIRSPEED MACH, Mach) 0.01 % 1000 * + } 
+      els{ (A:AIRSPEED MACH, Mach) 0.1 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="Mach_Drum_3_FO">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>Mach_Drum_3_FO</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.001 / 100 %</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<!-- ENGINEER FUEL DRUMS  -->
+
+<Template Name="TANK_1_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_1_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_1_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_1_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:3, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_1_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_1_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:3, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_1_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_1_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:3, kilograms) 1 / 10 % 10 * 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_2_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_2_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_2_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_2_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:4, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_2_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_2_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:4, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_2_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_2_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:4, kilograms) 1 / 10 % 10 * 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_3_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_3_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_3_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_3_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:5, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_3_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_3_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:5, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_3_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_3_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:5, kilograms) 1 / 10 % 10 * 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_4_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_4_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_4_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_4_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:6, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_4_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_4_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:6, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_4_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_4_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:6, kilograms) 1 / 10 % 10 * 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+
+<Template Name="TANK_5_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 10000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_5_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_5_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:7, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_5_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:7, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_5_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:7, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_6_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_6_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 10000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_6_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_6_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_6_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_6_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:8, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_6_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_6_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:8, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_6_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_6_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:8, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+
+<Template Name="TANK_7_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 10000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_7_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_7_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:9, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_7_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:9, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_7_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:9, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="TANK_8_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_8_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 10000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_8_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_8_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_8_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_8_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:10, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_8_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_8_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:10, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_8_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_8_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:10, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+
+
+<Template Name="TANK_5a_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5a_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_5a_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5a_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:11, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_5a_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5a_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:11, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_5a_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_5a_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:11, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+
+<Template Name="TANK_7a_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7a_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_7a_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7a_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:12, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_7a_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7a_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:12, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_7a_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_7a_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:12, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="TANK_9_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 10000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_9_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_9_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:1, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_9_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:1, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_9_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_9_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:1, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="TANK_10_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_10_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 10000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_10_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_10_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_10_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_10_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:2, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_10_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_10_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:2, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_10_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_10_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:2, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+
+<Template Name="TANK_11_10000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_10000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 10000 % 9990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 10000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 10000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_11_1000">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_1000</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 1000 % 990 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 1000 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 1000 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_11_100">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_100</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>
+      (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 100 % 90 &gt;
+      if{ (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 100 / 10 % int 10 * (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 10 % + }
+      els{ (A:FUELSYSTEM TANK WEIGHT:13, kilograms) 100 / 10 % int 10 * }
+    </ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_11_10">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_10</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:13, kilograms) 10 / 10 % 10 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="TANK_11_1">
+  <DefaultTemplateParameters>
+    <ANIM_NAME>TANK_11_1</ANIM_NAME>
+    <ANIM_LENGTH>100</ANIM_LENGTH>
+    <ANIM_LAG>200</ANIM_LAG>
+  </DefaultTemplateParameters>
+  <UseTemplate Name="ASOBO_GT_Anim_Code">
+    <ANIM_WRAP>True</ANIM_WRAP>
+    <ANIM_CODE>(A:FUELSYSTEM TANK WEIGHT:13, pounds) 0 *</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+</ModelBehaviors>

@@ -1,0 +1,1740 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<SimBase.Document Type="Checklist" version="1,0">
+  <Checklist.Checklist>
+    <IncludeCheckpointLibrary FileName="CheckpointsLibrary\\Asobo_DefaultCheckpointLibrary.xml"/>
+
+		<Step ChecklistStepId="PREFLIGHT_GATE">
+			<Page SubjectTT="Before Starting Engine">
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Ground Power Switch" ExpectationTT="On If AVAIL"/>
+					<Test>					
+					<Instrument id="SSB_CloseA"/>
+					</Test>
+				</Checkpoint>			
+		
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Battery 1 Switch" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="ESP_SWITCH_1"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Battery 2 Switch" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="ESP_SWITCH_2"/>
+					</Test>
+				</Checkpoint>			
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="CSD1-4" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="CSD1_NORM"/>
+					<Instrument id="CSD2_NORM"/>
+					<Instrument id="CSD3_NORM"/>
+					<Instrument id="CSD4_NORM"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Landing Gear Down" ExpectationTT="CONFIRMED"/>
+					<Test>					
+					<Instrument id="Gear_handle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Parking Brake" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="Parking_Brake_Handle"/>
+					</Test>
+				<ForceCamera name="INSTRUMENTS_07"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="TRANSPONDER" ExpectationTT="STBY"/>
+					<Test>					
+					<Instrument id="KNOB_ATC_ALT2"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Flight Control Blue Inverter" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="PWR_OFF_BLUE_INVERTER"/>
+					</Test>
+				</Checkpoint>	
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Flight Control Green Inverter" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="PWR_OFF_GREEN_INVERTER"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Anti Stall Systems" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="ANTI_STALL_1"/>
+					<Instrument id="ANTI_STALL_2"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="STAB / FEEL SWITCHES" ExpectationTT="ALL ENGAGED"/>
+						<Test>					
+						<Instrument id="AUTO_STAB_PITCH"/>
+						<Instrument id="AUTO_STAB_PITCH2"/>
+						<Instrument id="AUTO_STAB_ROLL"/>
+						<Instrument id="AUTO_STAB_ROLL2"/>
+						<Instrument id="AUTO_STAB_YAW"/>
+						<Instrument id="AUTO_STAB_YAW2"/>
+						<Instrument id="AUTO_FEEL_PITCH"/>
+						<Instrument id="AUTO_FEEL_PITCH2"/>
+						<Instrument id="AUTO_FEEL_ROLL"/>
+						<Instrument id="AUTO_FEEL_ROLL2"/>
+						<Instrument id="AUTO_FEEL_YAW"/>
+						<Instrument id="AUTO_FEEL_YAW2"/>
+						<Instrument id="ELEC_TRIM_FAIL"/>
+						<Instrument id="ELEC_TRIM_FAILB"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Eng Probe Heaters" ExpectationTT="Both On"/>
+					<Test>					
+					<Instrument id="ADS_1"/>
+					<Instrument id="ADS_2"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="QNH ALTIMETERS" ExpectationTT="SET"/>
+					<Test>					
+					<Instrument id="BaroALTknob"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="NAV RADIOS" ExpectationTT="As required"/>
+					<Test>					
+					<Instrument id="NAV_SWAP"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="GROUND HYDRAULICS CHECK" ExpectationTT="YELLOW,YELLOW"/>
+					<Test>					
+					<Instrument id="GROUND_HYD_SELECT"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="GROUND HYDRAULICS SWITCHES" ExpectationTT="BOTH OFF"/>
+					<Test>					
+					<Instrument id="Ground_HYD_Switch"/>
+					</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="FUEL HEATERS" ExpectationTT="AUTO"/>
+					<Test>					
+					<Instrument id="Fuel_Heater1"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ENGINE RECIRCULATING VALVES" ExpectationTT="SHUT"/>
+					<Test>					
+					<Instrument id="Circulation_Valve_Switch1"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="SECONDARY AIR DOORS" ExpectationTT="AUTO"/>
+					<Test>					
+					<Instrument id="Sec_Air_DoorsA"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="FMC/INS" ExpectationTT="SET"/>
+					<Test>					
+					<Instrument id="INS_Knob"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="SEAT BELT SIGNAL" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="SEAT_BELTS"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="FUEL / AIRCRAFT WEIGHT" ExpectationTT="CHECK"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="NAV LIGHT" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="switch_nav_light"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="THROTTLES" ExpectationTT="IDLE"/>
+					<Test>					
+					<Instrument id="lever_throttle0"/>
+					<Instrument id="lever_throttle1"/>
+					<Instrument id="lever_throttle2"/>
+					<Instrument id="lever_throttle3"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Takeoff Monitor" ExpectationTT="Armed"/>
+						<Test>					
+						<Instrument id="Cylinder.260"/>
+						</Test>
+				</Checkpoint>
+
+			</Page>
+
+
+
+			<Page SubjectTT="Fuel Panel">
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="CG" ExpectationTT="52.0-53.5%"/>
+					<Test>					
+					<Instrument id="Needle_CG"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Fuel Tank9/10 For Lower CG, Fuel Tank11 For Higher CG" ExpectationTT="Checked"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Tanks 1 And 4 Switch" ExpectationTT="NORM"/>
+						<Test>					
+						<Instrument id="Tanks1_4_Balance"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Crossfeed Valves" ExpectationTT="ALL FOUR OPEN"/>
+					<Test>
+					<Instrument id="CROSSFEED_A"/>
+					<Instrument id="CROSSFEED_B"/>
+					<Instrument id="CROSSFEED_C"/>
+					<Instrument id="CROSSFEED_D"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ENGINE FEED PUMPS" ExpectationTT="Check All On"/>
+					<Test>					
+					<Instrument id="Engine_Feed_Pump_1"/>
+					<Instrument id="Engine_Feed_Pump_2"/>
+					<Instrument id="Engine_Feed_Pump_3"/>
+					<Instrument id="Engine_Feed_Pump_4"/>
+					<Instrument id="Engine_Feed_Pump_5"/>
+					<Instrument id="Engine_Feed_Pump_6"/>
+					<Instrument id="Engine_Feed_Pump_7"/>
+					<Instrument id="Engine_Feed_Pump_8"/>
+					<Instrument id="Engine_Feed_Pump_9"/>
+					<Instrument id="Engine_Feed_Pump_10"/>
+					<Instrument id="Engine_Feed_Pump_11"/>
+					<Instrument id="Engine_Feed_Pump_12"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Main Transfer Pumps" ExpectationTT="Check All On"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank5"/>
+					<Instrument id="Pump_Switch_Tank5B"/>
+					<Instrument id="Pump_Switch_Tank6"/>
+					<Instrument id="Pump_Switch_Tank6B"/>
+					<Instrument id="Pump_Switch_Tank7"/>
+					<Instrument id="Pump_Switch_Tank7B"/>
+					<Instrument id="Pump_Switch_Tank8"/>
+					<Instrument id="Pump_Switch_Tank8B"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Main Tank Crossfeed Valves" ExpectationTT="Both Open"/>
+					<Test>					
+					<Instrument id="Valve_5_6"/>
+					<Instrument id="Valve_7_8"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Tank 5A and 7A Pumps" ExpectationTT="On if fuel present"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Left"/>
+					<Instrument id="Pump_Switch_LeftB"/>
+					<Instrument id="Pump_Switch_Right"/>
+					<Instrument id="Pump_Switch_RightB"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Tank 9+10 Selector Above fuel level in Tank9+10" ExpectationTT="Set"/>
+					<Test>					
+					<Instrument id="TANK_9_LOAD_SELEC"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Tank 11 Selector Above fuel level in Tank11" ExpectationTT="Set"/>
+					<Test>					
+					<Instrument id="TANK_11_LOAD_SELEC"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Fuel Transfer Inlet valves" ExpectationTT="All Auto"/>
+					<Test>					
+					<Instrument id="Inlet_Valve_5A"/>
+					<Instrument id="Inlet_Valve_7A"/>
+					<Instrument id="Oride_Switch_A"/>
+					<Instrument id="Oride_Switch_D"/>
+					<Instrument id="Main_Pump_Green"/>
+					<Instrument id="Main_Pump_Blue"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Inlet valve Indicators" ExpectationTT="All Shut"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Trim Tank Pumps" ExpectationTT="All Auto"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank9"/>
+					<Instrument id="Pump_Switch_Tank9B"/>
+					<Instrument id="Pump_Switch_Tank10"/>
+					<Instrument id="Pump_Switch_Tank10B"/>
+					<Instrument id="DE_AIR_SWITCH"/>
+					<Instrument id="DE_AIR_SWITCHB"/>
+					<Instrument id="TANK11_HYD"/>
+					<Instrument id="TANK11_HYD1"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Trim Tank Pumps Low Press Lights" ExpectationTT="All Lit"/>
+				</Checkpoint>
+
+			</Page>
+
+
+
+
+			<Page SubjectTT="Autopilot">
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT IAS" ExpectationTT="250 KNOTS"/>
+						<Test>					
+						<Instrument id="AUTOPILOT_Knob_Speed"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Autothrottle" ExpectationTT="Armed"/>
+						<Test>
+						<Instrument id="switch_autopilot_at_arm"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FLIGHT DIRECTORS" ExpectationTT="ON"/>
+						<Test>
+						<Instrument id="switch_autopilot_fd_l"/>
+						<Instrument id="switch_autopilot_fd_r"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FD Pitch Offset" ExpectationTT="20%"/>
+						<Test>					
+						<Instrument id="PILOT_PITCH_CTRL"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT ALT" ExpectationTT="10000FT"/>
+						<Test>					
+						<Instrument id="knob_autopilot_alt"/>
+						</Test>
+				</Checkpoint>
+
+			</Page>
+
+			<Page SubjectTT="ENGINE START">
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="EPU Switch" ExpectationTT="ON, SELECTED LIT"/>
+						<Test>					
+						<Instrument id="GEN_ISOL2"/>
+						</Test>
+					</Checkpoint>				
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="AC Voltage selector" ExpectationTT="Emer power voltage"/>
+						<Test>					
+						<Instrument id="AVFREQ_VOLTS"/>
+						</Test>
+					</Checkpoint>
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="EPU Power voltage" ExpectationTT="115V"/>
+						<Test>					
+						<Instrument id="AC_VOLTMETER"/>
+						</Test>
+					</Checkpoint>
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="Beacon Lights" ExpectationTT="On"/>
+						<Test>					
+						<Instrument id="strobe_lights"/>
+						</Test>
+					</Checkpoint>
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="Engine Bleed Valves" ExpectationTT="ALL FOUR OPEN"/>
+						<Test>					
+						<Instrument id="ENG_Bleed_1"/>
+						<Instrument id="ENG_Bleed_2"/>
+						<Instrument id="ENG_Bleed_3"/>
+						<Instrument id="ENG_Bleed_4"/>
+						</Test>
+					</Checkpoint>
+								
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="LP Bleed Valves" ExpectationTT="ALL FOUR ON ( UP POSITION )"/>
+						<Test>					
+						<Instrument id="LP_VALVE1"/>
+						<Instrument id="LP_VALVE2"/>
+						<Instrument id="LP_VALVE3"/>
+						<Instrument id="LP_VALVE4"/>
+						</Test>
+					</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTO IGNITION" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="Cylinder.256"/>
+						</Test>
+				</Checkpoint>				
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="START ENGINE 3" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="ENGINE_RELIGHT_3"/>
+						</Test>
+					</Checkpoint>
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="CHECK ENG 3 POWER LEVELS" ExpectationTT="IN GREEN / STARTED"/>
+						<Test>					
+						<Instrument id="N2_3"/>
+						</Test>
+					</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="START ENGINE 2" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="ENGINE_RELIGHT_2"/>
+						</Test>
+					</Checkpoint>
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="CHECK ENG 2 POWER LEVELS" ExpectationTT="IN GREEN / STARTED"/>
+						<Test>					
+						<Instrument id="N2_2"/>
+						</Test>
+					</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="START ENGINE 1" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="ENGINE_RELIGHT_1"/>
+						</Test>
+					</Checkpoint>
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="CHECK ENG 1 POWER LEVELS" ExpectationTT="IN GREEN / STARTED"/>
+						<Test>					
+						<Instrument id="N2_1"/>
+						</Test>
+					</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="START ENGINE 4" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="ENGINE_RELIGHT_4"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="CHECK ENG 4 POWER LEVELS" ExpectationTT="IN GREEN / STARTED"/>
+					<Test>					
+					<Instrument id="N2_4"/>
+					</Test>
+				</Checkpoint>
+
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="EPU Switch" ExpectationTT="OFF"/>
+					<Test>					
+					<Instrument id="GEN_ISOL2"/>
+					</Test>
+				</Checkpoint>						
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Packs" ExpectationTT="On"/>
+					<Test>					
+					<Instrument id="COND_VALVE_1"/>
+					<Instrument id="COND_VALVE_2"/>
+					<Instrument id="COND_VALVE_3"/>
+					<Instrument id="COND_VALVE_4"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FLIGHT CONTROLS" ExpectationTT="FULL AND FREE"/>
+						<Test>					
+						<Instrument id="Control_column"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="TRIM" ExpectationTT="SET"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE ANTI-ICE" ExpectationTT="AS REQUIRED"/>
+						<Test>					
+						<Instrument id="ENG_ANTI_ICE"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="HYDRAULICS / ELECTRICS" ExpectationTT="WITHIN LIMITS"/>
+				</Checkpoint>				
+
+					
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="REQUEST PUSHBACK" ExpectationTT="PUSHBACK CLEARED"/>
+					</Checkpoint>
+
+					<Checkpoint>
+					<CheckpointDesc SubjectTT="PUSHBACK COMPLETE" ExpectationTT="COMPLETE"/>
+				</Checkpoint>
+				
+			</Page>
+		</Step>
+
+		
+		<Step ChecklistStepId="PREFLIGHT_TAXI_OUT">
+			<Page SubjectTT="Taxi">
+
+			<Checkpoint>
+					<CheckpointDesc SubjectTT="Obtain Taxi Clearance" ExpectationTT="COMPLETED"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Parking Brake" ExpectationTT="OFF"/>
+						<Test>
+							<TestValue>
+								<Val SimVarName="BRAKE PARKING POSITION" Units="Boolean"/>
+							</TestValue>						
+						<Instrument id="Parking_Brake_Handle"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Max taxi turn-speed" ExpectationTT="10 KNOTS"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="VISOR / NOSE" ExpectationTT="DOWN 5 DEGREES"/>
+						<Test>					
+						<Instrument id="lever_flap"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Taxi / Short landing Lights" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="Cylinder.291"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="CG MOVEMENT" ExpectationTT="52.0-53.5% for Takeoff"/>
+						<Test>					
+						<Instrument id="Needle_CG"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE RATING MODE" ExpectationTT="CLIMB"/>
+						<Test>					
+						<Instrument id="Cylinder.255"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AIR INTAKES" ExpectationTT="ALL SET"/>
+						<Test>					
+						<Instrument id="RAMP_RAISE"/>
+						</Test>
+				</Checkpoint>	
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE CONTROL SCHEDULE" ExpectationTT="FLYOVER"/>
+						<Test>					
+						<Instrument id="FLYOVER_SELECTOR"/>
+						</Test>
+				</Checkpoint>				
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENG 4 T/O N1 LIMITER" ExpectationTT="88%"/>
+						<Test>					
+						<Instrument id="ENG_LIMITER_SWITCH"/>
+						</Test>
+				</Checkpoint>
+
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FUEL CONSUMED INDICATORS" ExpectationTT="CHECKED / FLOWING"/>
+						<Test>					
+						<Instrument id="FUEL_CONSUMED_ENG1_10"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ANTI SKID" ExpectationTT="On"/>
+						<Test>					
+						<Instrument id="Switch_antiskid"/>
+						</Test>
+				</Checkpoint>	
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FMC" ExpectationTT="FLIGHT PLAN OPEN"/>
+						<Test>					
+						<Instrument id="INS_Knob"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="DEICE SYSTEMS" ExpectationTT="AS REQUIRED"/>
+						<Test>					
+						<Instrument id="push_ovhd_anti_ice_window_heat_l"/>
+						</Test>
+				</Checkpoint>
+				
+				
+				
+			</Page>
+		</Step>		
+
+	
+		<Step ChecklistStepId="FLIGHT_TAKEOFF">		
+			<Page SubjectTT="Take-Off">
+
+			<Checkpoint>
+					<CheckpointDesc SubjectTT="Main Landing Lights" ExpectationTT="On"/>
+						<Test>					
+						<Instrument id="Cylinder.294"/>
+						</Test>
+					</Checkpoint>
+					
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Strobe Lights" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="anticol_lights"/>
+						</Test>
+				</Checkpoint>
+					
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Reheats" ExpectationTT="Armed"/>
+						<Test>					
+						<Instrument id="Reheat_Lever"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Ias ACQ" ExpectationTT="Engaged"/>
+					<Test>					
+					<Instrument id="btn_autopilot_IAS_ACQ"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="POWER" ExpectationTT="FULL POWER"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="100Kts" ExpectationTT="Callout"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Clear to go lights" ExpectationTT="Lit"/>
+					<Test>					
+					<Instrument id="BUCKETS_GREEN"/>
+					<Instrument id="BUCKETS_GREEN2"/>
+					<Instrument id="BUCKETS_GREEN3"/>
+					<Instrument id="BUCKETS_GREEN4"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Rotate Following SRS" ExpectationTT="At Vr (Typically 180 Knots)"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="LANDING GEAR" ExpectationTT="UP"/>
+					<Test>					
+					<Instrument id="Gear_handle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="REHEAT" ExpectationTT="ALL OFF AT 250 KNOTS"/>
+						<Test>					
+						<Instrument id="Reheat_Guard"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ATC 280kt when below 10000ft" ExpectationTT="Request"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT 1" ExpectationTT="On when above 400ft"/>
+						<Test>					
+						<Instrument id="autopilot_push_ap_engage_l"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALTITUDE ACQUIRE" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="btn_autopilot_ALT_ACQ_B"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="INS SWITCH captian and FO" ExpectationTT="INS"/>
+						<Test>					
+						<Instrument id="RAD_INS_Switch"/>
+						</Test>
+				</Checkpoint>
+									
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="INS ENGAGE" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="BTN_INS"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="SECONDARY AIR DOORS" ExpectationTT="OPEN / AUTO"/>
+						<Test>					
+						<Instrument id="Sec_Air_DoorsA"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="VISOR / NOSE" ExpectationTT="UP / LOCKED"/>
+						<Test>					
+						<Instrument id="lever_flap"/>
+						</Test>
+				</Checkpoint>
+
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE CONTROL SCHEDULE" ExpectationTT="NORMAL"/>
+					<Test>					
+					<Instrument id="FLYOVER_SELECTOR"/>
+					</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALTITUDE" ExpectationTT="10000FT"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="LANDING LIGHTS" ExpectationTT="ALL OFF"/>
+						<Test>					
+						<Instrument id="Cylinder.293"/>
+						</Test>
+				</Checkpoint>	
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT ALT" ExpectationTT="24000FT"/>
+						<Test>					
+						<Instrument id="knob_autopilot_alt"/>
+						</Test>
+				</Checkpoint>			
+			
+									
+				
+
+			</Page>				
+
+
+
+			<Page SubjectTT="Climb For Subsonic Flight">
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT ALT" ExpectationTT="37000FT"/>
+					<Test>					
+					<Instrument id="knob_autopilot_alt"/>
+					</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALTITUDE ACQUIRE" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="btn_autopilot_ALT_ACQ_B"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT IAS" ExpectationTT="400 KNOTS"/>
+					<Test>					
+					<Instrument id="AUTOPILOT_Knob_Speed"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Ias ACQ" ExpectationTT="Engaged"/>
+					<Test>					
+					<Instrument id="btn_autopilot_IAS_ACQ"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Autothrottle Mach Hold" ExpectationTT="Engage at 0.95M"/>
+					<Test>
+					<Instrument id="btn_autopilot_mach"/>
+					</Test>
+				</Checkpoint>
+
+			</Page>
+
+
+			<Page SubjectTT="Climb For Supersonic Flight">
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT ALT" ExpectationTT="60000FT"/>
+					<Test>					
+					<Instrument id="knob_autopilot_alt"/>
+					</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="MAX CLIMB" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="btn_autopilot_max_climb"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FUEL TRANSFER REARWARD" ExpectationTT="Refer Checklist"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="REHEAT" ExpectationTT="On At 0.95M"/>
+						<Test>					
+						<Instrument id="Reheat_Lever"/>
+						</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="POWER" ExpectationTT="THROTTLES FULL POWER"/>
+						<Test>					
+						<Instrument id="lever_throttle0"/>
+						</Test>
+
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="MACH" ExpectationTT="1.75"/>
+				</Checkpoint>				
+									
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="REHEAT" ExpectationTT="ALL OFF"/>
+						<Test>					
+						<Instrument id="Reheat_Guard"/>
+						</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALTITUDE" ExpectationTT="50000FT"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="MAX CRUISE" ExpectationTT="WAIT UNTIL AUTO-ENGAGED"/>
+						<Test>					
+						<Instrument id="btn_autopilot_max_cruise"/>
+						</Test>
+					</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE ANTI-ICE" ExpectationTT="OFF"/>
+						<Test>					
+						<Instrument id="ENG_ANTI_ICE"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="SECONDARY NOZZLES" ExpectationTT="0.5 DEGREES"/>
+					<Test>					
+					<Instrument id="SECONDARY_NOZZLE_1"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AIR INTAKES" ExpectationTT="CHECKED"/>
+						<Test>					
+						<Instrument id="RAMP_RAISE"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="AIRSPEED" ExpectationTT="CLIMBING"/>
+					<Test>					
+						<Instrument id="Mach_Needle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ALTITUDE" ExpectationTT="50000FT - MONITOR"/>
+				</Checkpoint>
+				
+			</Page>
+
+
+			<Page SubjectTT="FUEL TRANSFER REARWARD">
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FUEL AUTO TRANSFER SWITCH" ExpectationTT="REARWARD"/>
+					<Test>					
+					<Instrument id="FUEL_AUTO_TRANSFER"/>
+					</Test>
+				</Checkpoint>		
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="TANK 11 Selector" ExpectationTT="10500 KG"/>
+					<Test>					
+					<Instrument id="TANK_11_LOAD_SELEC"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="TANK 9+10 Selector" ExpectationTT="Reduce"/>
+					<Test>					
+					<Instrument id="TANK_9_LOAD_SELEC"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="INLET VALVES TANK 11" ExpectationTT="CHECK BOTH OPEN"/>
+					<Test>					
+					<Instrument id="Main_Pump_Green"/>
+					</Test>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 9" ExpectationTT="CHECK BOTH ON"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank9"/>
+					</Test>
+				</Checkpoint>	
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 10" ExpectationTT="CHECK BOTH ON"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank10"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 11" ExpectationTT="CHECK BOTH OFF"/>
+					<Test>					
+					<Instrument id="TANK11_HYD"/>
+					</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="CENTER OF GRAVITY" ExpectationTT="Within Limits"/>
+					<Test>					
+					<Instrument id="Mach_CoG_Needle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Mach" ExpectationTT="Monitor for RHTS"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Subsonic Cruise CG" ExpectationTT="55.5%"/>
+					<Test>					
+					<Instrument id="Mach_CoG_Needle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Supersonic Cruise CG" ExpectationTT="59.5%"/>
+					<Test>					
+					<Instrument id="Mach_CoG_Needle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTO FUEL TRANSFER" ExpectationTT="OFF when reached required cruise CG"/>
+					<Test>					
+					<Instrument id="FUEL_AUTO_TRANSFER"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="INLET VALVES TANK 11" ExpectationTT="CHECK BOTH SHUT"/>
+					<Test>					
+					<Instrument id="Main_Pump_Green"/>
+					</Test>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 9" ExpectationTT="CHECK BOTH OFF"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank9"/>
+					</Test>
+				</Checkpoint>	
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 10" ExpectationTT="CHECK BOTH OFF"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank10"/>
+					</Test>
+				</Checkpoint>
+
+			</Page>	
+
+		</Step>	
+
+
+
+		<Step ChecklistStepId="FLIGHT_CRUISE">
+
+			<Page SubjectTT="Subsonic cruise">
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE RATING MODE" ExpectationTT="CRUISE"/>
+					<Test>
+					<Instrument id="Cylinder.254"/>
+					</Test>
+				</Checkpoint>				
+			
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ALTITUDE" ExpectationTT="37000FT"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Alt Hold" ExpectationTT="Auto-Engaged within 100ft of selected alt"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="MACH" ExpectationTT="Up to 0.98"/>
+					<Test>					
+					<Instrument id="Mach_Needle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT IAS" ExpectationTT="250 KNOTS"/>
+					<Test>					
+					<Instrument id="AUTOPILOT_Knob_Speed"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOPILOT ALT" ExpectationTT="10000FT"/>
+					<Test>					
+					<Instrument id="knob_autopilot_alt"/>
+					</Test>
+				</Checkpoint>
+
+			</Page>
+
+
+			<Page SubjectTT="Supersonic Supercruise">
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE RATING MODE" ExpectationTT="CRUISE"/>
+					<Test>
+					<Instrument id="Cylinder.254"/>
+					</Test>
+				</Checkpoint>				
+			
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ALTITUDE" ExpectationTT="SLOW CLIMB TO FL600 AS WEIGHT REDUCES"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="MAX CRUISE" ExpectationTT="ENGAGE IF NOT AUTO-ENGAGED"/>
+					<Test>					
+						<Instrument id="btn_autopilot_max_cruise"/>
+					</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="MACH" ExpectationTT="SEEK MACH 2 IF POSSIBLE"/>
+					<Test>					
+						<Instrument id="Mach_Needle"/>
+					</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ALT AND MACH LIMITS" ExpectationTT="DEPENDENT ON WEIGHT AND ATMOSPHERE"/>
+				</Checkpoint>	
+			
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="IF ALARM SOUNDS" ExpectationTT="Check Nose Temprature Below 127C"/>
+				</Checkpoint>
+				
+			</Page>
+
+
+		</Step>
+	
+		
+		
+		<Step ChecklistStepId="FLIGHT_DESCENT">
+			<Page SubjectTT="Supersonic Descent">
+			
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="DISTANCE FROM DESTINATION" ExpectationTT="175 NM"/>
+				</Checkpoint>
+			
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="LANDING BRIEF" ExpectationTT="DESTINATION AIRPORT DETAILS"/>
+				</Checkpoint>
+	
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ATIS" ExpectationTT="OBTAIN WEATHER / ILS INFORMATION"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="FUEL" ExpectationTT="SUFFICIENT TO LAND WITH RESERVE 15000KG"/>
+					<Test>					
+						<Instrument id="FUEL_WEIGHT_KG_ONE"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ALTIMETER" ExpectationTT="SET / CROSS CHECKED"/>
+					<Test>					
+						<Instrument id="ATL_100_Pilot"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ENGINE RECIRC VALVES" ExpectationTT="OPEN"/>
+					<Test>
+						<Instrument id="Circulation_Valve_Switch1"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Fuel Transfer Forward" ExpectationTT="Refer To Checklist"/>
+					<Test>					
+					<Instrument id="FUEL_AUTO_TRANSFER"/>
+					</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE RATING MODE" ExpectationTT="CLIMB"/>
+						<Test>					
+						<Instrument id="CLIMB_CRUISE_1"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PRESSURISATION" ExpectationTT="CHECK"/>
+						<Test>					
+						<Instrument id="CABIN_ALT"/>
+						</Test>
+				</Checkpoint>					
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="IAS SELECT" ExpectationTT="250 KNOTS"/>
+						<Test>					
+						<Instrument id="AUTOPILOT_Knob_Speed"/>
+						</Test>
+				</Checkpoint>
+
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="IAS ACQUIRE" ExpectationTT="ENGAGED"/>
+						<Test>					
+						<Instrument id="btn_autopilot_IAS_ACQ"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALT ACQUIRE" ExpectationTT="10000 FT"/>
+						<Test>					
+						<Instrument id="knob_autopilot_alt"/>
+						</Test>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALT ACQ" ExpectationTT="ENGAGED"/>
+						<Test>					
+						<Instrument id="btn_autopilot_ALT_ACQ_B"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Pit IAS HOLD" ExpectationTT="Engage below 375kt"/>
+						<Test>					
+						<Instrument id="btn_autopilot_spd_B"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="ALTITUDE" ExpectationTT="10000FT"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="NOSE" ExpectationTT="5 DEGREES AT 250 KNOTS"/>
+						<Test>					
+						<Instrument id="lever_flap"/>
+						</Test>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="TAXI TURN LIGHTS" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="TAXI_TURN"/>
+					</Test>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="SEAT BELT LIGHTS" ExpectationTT="ON"/>
+					<Test>					
+					<Instrument id="SEAT_BELTS"/>
+					</Test>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="NAV FREQUENCY" ExpectationTT="AS REQUIRED FOR DESTINATION"/>
+					<Test>					
+					<Instrument id="NAV_Knob_MHz_1"/>
+					</Test>
+				</Checkpoint>			
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE RATING MODE" ExpectationTT="TAKE OFF"/>
+						<Test>					
+						<Instrument id="CLIMB_CRUISE_1"/>
+						</Test>
+				</Checkpoint>				
+
+				<Checkpoint>				
+					<CheckpointDesc SubjectTT="ENGINE RECIRCULATING VALVES" ExpectationTT="SHUT"/>
+						<Test>					
+						<Instrument id="Circulation_Valve_Switch1"/>
+						</Test>
+					</Checkpoint>
+					
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE CONTROL SCHEDULE" ExpectationTT="APPROACH"/>
+						<Test>					
+						<Instrument id="FLYOVER_SELECTOR"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FUEL, WEIGHT, CG" ExpectationTT="CHECKED"/>
+						<Test>					
+						<Instrument id="Mach_CoG_Needle"/>
+						</Test>
+					</Checkpoint>				
+		
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="QNH ALTIMETERS" ExpectationTT="SET"/>
+						<Test>					
+						<Instrument id="BaroALTknob"/>
+						</Test>
+					</Checkpoint>
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="COURSE" ExpectationTT="SET BOTH THE SAME"/>
+						<Test>					
+						<Instrument id="knob_autopilot_heading"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="DISTANCE TO DESTINATION" ExpectationTT="WITHIN 30 NM"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="RAD / INS SWITCH" ExpectationTT="RAD"/>
+					<Test>					
+					<Instrument id="RAD_INS_Switch"/>
+					</Test>
+				</Checkpoint>				
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FMC CHECK ACTIVE FREQUENCY" ExpectationTT="DESTINATION"/>
+					<Test>					
+					<Instrument id="INS_Knob"/>
+					</Test>
+				</Checkpoint>			
+
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="VOR LOCK" ExpectationTT="IF REQUIRED"/>
+					<Test>					
+					<Instrument id="btn_autopilot_lnav"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="COURSE" ExpectationTT="SET BOTH THE SAME"/>
+						<Test>					
+						<Instrument id="knob_autopilot_heading"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALT ACQUIRE" ExpectationTT="5000FT"/>
+					<Test>					
+					<Instrument id="knob_autopilot_alt"/>
+					</Test>
+				</Checkpoint>
+			</Page>
+
+
+			<Page SubjectTT="Subsonic Descent">
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="DISTANCE FROM DESTINATION" ExpectationTT="75 NM"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Ias ACQ" ExpectationTT="Engaged"/>
+					<Test>					
+					<Instrument id="btn_autopilot_IAS_ACQ"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ALTITUDE ACQUIRE" ExpectationTT="ON"/>
+						<Test>					
+						<Instrument id="btn_autopilot_ALT_ACQ_B"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Fuel Transfer Forward" ExpectationTT="Refer Checklist"/>
+						<Test>					
+						<Instrument id="btn_autopilot_ALT_ACQ_B"/>
+						</Test>
+				</Checkpoint>
+
+			</Page>
+
+			<Page SubjectTT="Fuel Transfer Forward">
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="TANKS 1 / 4" ExpectationTT="NORMAL"/>
+					<Test>					
+						<Instrument id="ENG1_2_Limiter"/>
+					</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FUEL AUTO TRANSFER SWITCH" ExpectationTT="Forward"/>
+					<Test>					
+					<Instrument id="FUEL_AUTO_TRANSFER"/>
+					</Test>
+				</Checkpoint>		
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="5A 7A Inlet Valves" ExpectationTT="On"/>
+					<Test>					
+					<Instrument id="Inlet_Valve_5A"/>
+					<Instrument id="Inlet_Valve_7A"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="TANK 9+10 Selector" ExpectationTT="23200 KG"/>
+					<Test>					
+					<Instrument id="TANK_9_LOAD_SELEC"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="TANK 11 Selector" ExpectationTT="Reduce"/>
+					<Test>					
+					<Instrument id="TANK_11_LOAD_SELEC"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="INLET VALVES TANK 9" ExpectationTT="CHECK BOTH OPEN"/>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 9" ExpectationTT="CHECK BOTH OFF"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank9"/>
+					</Test>
+				</Checkpoint>	
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 10" ExpectationTT="CHECK BOTH OFF"/>
+					<Test>					
+					<Instrument id="Pump_Switch_Tank10"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 11" ExpectationTT="CHECK BOTH ON"/>
+					<Test>					
+					<Instrument id="TANK11_HYD"/>
+					</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="CENTER OF GRAVITY" ExpectationTT="Within Limits"/>
+					<Test>					
+					<Instrument id="Mach_CoG_Needle"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTO FUEL TRANSFER" ExpectationTT="Off when below 53.5%"/>
+					<Test>					
+					<Instrument id="FUEL_AUTO_TRANSFER"/>
+					</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="INLET VALVES TANK 9" ExpectationTT="CHECK BOTH SHUT"/>
+					<Test>					
+					<Instrument id="Main_Pump_Green"/>
+					</Test>
+				</Checkpoint>				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="PUMPS TANK 11" ExpectationTT="CHECK ALL OFF"/>
+				</Checkpoint>
+			</Page>
+
+
+		</Step>
+		
+
+		<Step ChecklistStepId="LANDING_APPROACH">
+			<Page SubjectTT="Approach for Manual Landing">
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="IAS ACQUIRE" ExpectationTT="170-200 KNOTS WEIGHT DEPENDENT"/>
+						<Test>					
+						<Instrument id="btn_autopilot_IAS_ACQ"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Angle Of Attack" ExpectationTT="Below 15 degrees"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Landing Gear Down" ExpectationTT="CONFIRMED"/>
+					<Test>					
+					<Instrument id="Gear_handle"/>
+					</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="VISOR / NOSE" ExpectationTT="FULL DOWN"/>
+						<Test>					
+						<Instrument id="lever_flap"/>
+						</Test>
+				</Checkpoint>	
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FLIGHT DIRECTOR" ExpectationTT="Both On"/>
+						<Test>					
+						<Instrument id="switch_autopilot_fd_l"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FMC FINAL CHECK ACTIVE FREQUENCY ILS" ExpectationTT="DESTINATION ILS"/>
+					<Test>					
+					<Instrument id="INS_Knob"/>
+					</Test>
+				</Checkpoint>	
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="DETECT ILS BEAMS" ExpectationTT="APPROX 15 NM AT 5000FT"/>
+				</Checkpoint>					
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Glide" ExpectationTT="Engaged"/>
+						<Test>					
+						<Instrument id="GLIDE"/>
+						</Test>
+				</Checkpoint>
+
+			</Page>
+
+
+			<Page SubjectTT="Approach for Autolanding">
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="IAS ACQUIRE" ExpectationTT="170-200 KNOTS WEIGHT DEPENDENT"/>
+						<Test>					
+						<Instrument id="btn_autopilot_IAS_ACQ"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Angle Of Attack" ExpectationTT="Below 15 degrees"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Dest ILS Capability" ExpectationTT=" at least CAT II"/>
+				</Checkpoint>
+
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="Landing Gear Down" ExpectationTT="CONFIRMED"/>
+					<Test>					
+					<Instrument id="Gear_handle"/>
+					</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="VISOR / NOSE" ExpectationTT="FULL DOWN"/>
+						<Test>					
+						<Instrument id="lever_flap"/>
+						</Test>
+				</Checkpoint>	
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FLIGHT DIRECTOR" ExpectationTT="Both On"/>
+						<Test>					
+						<Instrument id="switch_autopilot_fd_l"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FMC FINAL CHECK ACTIVE FREQUENCY ILS" ExpectationTT="DESTINATION ILS"/>
+					<Test>					
+					<Instrument id="INS_Knob"/>
+					</Test>
+				</Checkpoint>	
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="DETECT ILS BEAMS" ExpectationTT="APPROX 15 NM AT 5000FT"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTOLAND" ExpectationTT="Engaged"/>
+						<Test>					
+						<Instrument id="LAND"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="COURSE CHECK" ExpectationTT="BOTH IDENTICAL"/>
+						<Test>					
+						<Instrument id="knob_autopilot_heading"/>
+						</Test>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Second Autopilot" ExpectationTT="Engaged"/>
+						<Test>					
+						<Instrument id="autopilot_push_ap_engage_c"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Autoland Light" ExpectationTT="Lit"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="LOC/GS" ExpectationTT="Monitor Closely"/>
+				</Checkpoint>
+				</Page>
+			</Step>
+		
+
+		<Step ChecklistStepId="LANDING_TOUCHDOWN">	
+			<Page SubjectTT="Manual Touchdown">
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Angle Of Attack" ExpectationTT="Below 15 degrees"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Autopilot/Autothrottle" ExpectationTT="Auto disconnect at 85ft"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="IDLE THROTTLES" ExpectationTT="30FT ALTITUDE"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FLARE" ExpectationTT="AS REQUIRED"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Touchdown" ExpectationTT="REAR WHEELS FIRST"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="LANDING ROLL" ExpectationTT="Reverse Thrust Until 60kts"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Brakes" ExpectationTT="Apply pressure"/>
+				</Checkpoint>
+
+			</Page>
+
+			<Page SubjectTT="Auto Touchdown">
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="THROTTLES" ExpectationTT="Auto Retard"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FLARE" ExpectationTT="Automatic"/>
+				</Checkpoint>
+				
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Touchdown" ExpectationTT="AP Auto disconnect"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="LANDING ROLL" ExpectationTT="Reverse Thrust Until 60kts"/>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="Brakes" ExpectationTT="Apply pressure"/>
+				</Checkpoint>
+
+			</Page>
+
+		</Step>
+			
+		
+			
+		<Step ChecklistStepId="LANDING_GATE">
+			<Page SubjectTT="After Landing/Securing">
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="VISOR / NOSE" ExpectationTT="FULLY UP"/>
+						<Test>					
+						<Instrument id="lever_flap"/>
+						</Test>
+				</Checkpoint>
+
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="SSB" ExpectationTT="CLOSED"/>
+						<Test>					
+						<Instrument id="SSB_CLOSE"/>
+						</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="RAMP SPILL MASTERS" ExpectationTT="MANUAL"/>
+						<Test>					
+						<Instrument id="HYD_AUTO_A"/>
+						</Test>
+				</Checkpoint>
+			
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="INBOARD ENGINES" ExpectationTT="AS REQUIRED"/>
+						<Test>					
+						<Instrument id="lever_fuel_cutoff1"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="AUTO IGNITION" ExpectationTT="OFF"/>
+						<Test>					
+						<Instrument id="IGNITION_SWITCH_1"/>
+						</Test>
+				</Checkpoint>
+
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ENGINE ANTI-ICE" ExpectationTT="OFF"/>
+						<Test>					
+						<Instrument id="ENG_ANTI_ICE"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="WINDSHEILD ANTI-ICE" ExpectationTT="OFF"/>
+						<Test>					
+						<Instrument id="Windsheild_L"/>
+						</Test>
+				</Checkpoint>				
+				
+				<Checkpoint>
+				<CheckpointDesc SubjectTT="SECONDARY AIR DOORS" ExpectationTT="SHUT"/>
+						<Test>					
+						<Instrument id="Sec_Air_DoorsA"/>
+						</Test>
+					</Checkpoint>				
+				
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="FUEL TANKS 9" ExpectationTT="4000KG"/>
+						<Test>					
+						<Instrument id="INSTRUMENT_Needle_Fuel_Quantity9"/>
+						</Test>
+				</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ESP Switch" ExpectationTT="OFF"/>
+						<Test>					
+						<Instrument id="ESP_SWITCH_1"/>
+						</Test>
+					</Checkpoint>
+
+				<Checkpoint>
+					<CheckpointDesc SubjectTT="ESP Switch" ExpectationTT="OFF"/>
+						<Test>					
+						<Instrument id="ESP_SWITCH_2"/>
+						</Test>
+				</Checkpoint>
+				
+			</Page>		
+		</Step>
+		
+	</Checklist.Checklist>
+</SimBase.Document>

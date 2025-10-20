@@ -1,0 +1,665 @@
+<ModelBehaviors>
+<Template Name="DCDesigns_GT_Animation">
+    <DefaultTemplateParameters>
+        <ANIM_GUID />
+        <ANIM_LAG>0</ANIM_LAG>
+        <ANIM_LENGTH>100</ANIM_LENGTH>
+        <ANIM_WRAP>False</ANIM_WRAP>
+        <ANIM_DELTA>FALSE</ANIM_DELTA>
+        <ANIM_BLENDWEIGHT>1.0</ANIM_BLENDWEIGHT>
+        <ANIM_CODE />
+		<PART_ID />
+    </DefaultTemplateParameters>
+    
+    <Animation Name = "#ANIM_NAME#" Guid = "#ANIM_GUID#" Length = "#ANIM_LENGTH#" Type = "Sim" TypeParam = "AutoPlay">
+        <Parameter>
+            <Code>#ANIM_CODE#</Code>
+            <Lag>#ANIM_LAG#</Lag>
+            <Wrap>#ANIM_WRAP#</Wrap>
+            <Delta>#ANIM_DELTA#</Delta>
+            <BlendWeight>#ANIM_BLENDWEIGHT#</BlendWeight>
+        </Parameter>
+    </Animation>
+</Template>
+
+<!-- <Template Name="DC_INTAKE"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>IntakesparentAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+      <!-- <ANIM_CODE>(A:GEAR HANDLE POSITION, bool) ! -->
+             <!-- if{ -->
+             <!-- (L:Intake Ramp L, bool) -->
+             <!-- if{ (A:INCIDENCE ALPHA, degrees) 5 &gt; if{ 100 } els{ 50 } } } -->
+             <!-- els{ 0 }</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_RAMPSL"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>IntakeLAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+      <!-- <ANIM_CODE>(A:GEAR HANDLE POSITION, bool) (L:Covers Switch, bool) ! &amp; -->
+           <!-- if{ -->
+		   <!-- (L:Intake Ramp L, bool) } if{ 100 } els{ 0 }</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_RAMPSR"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>IntakeRAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+      <!-- <ANIM_CODE>(A:GEAR HANDLE POSITION, bool) (L:Covers Switch, bool) ! &amp; -->
+           <!-- if{ -->
+		   <!-- (L:Intake Ramp R, bool) } if{ 100 } els{ 0 }</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Canopy"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>CanopyAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_LAG>50</ANIM_LAG> -->
+      <!-- <ANIM_CODE>(A:AIRSPEED INDICATED, knots) 40 &lt; (L:Canopy Lever, bool) &amp; if{ 100 } els{ 0 }</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Burner_ANIM"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>Left_burner_coneAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GENERAL ENG RPM:1,degrees per second) (E:ABSOLUTE TIME, second) * 360 % 3.6 /</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Burner_Right_ANIM"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>Right_burner_coneAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GENERAL ENG RPM:2,degrees per second) (E:ABSOLUTE TIME, second) * 360 % 3.6 /</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Burner_Inner_ANIM"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>Afterburner_can_flamesAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GENERAL ENG RPM:1,degrees per second) (E:ABSOLUTE TIME, second) * 360 % 3.6 /</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Burner_Inner_Right_ANIM"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>Afterburner_can_flames_rightAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GENERAL ENG RPM:1,degrees per second) (E:ABSOLUTE TIME, second) * 360 % 3.6 /</ANIM_CODE> -->
+  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Exhaust_Petals"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>lever_throttle0</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) 95 &gt; if{ 0 } els{ 100 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Exhaust_Petals_Right"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>lever_throttle1</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GENERAL ENG THROTTLE LEVER POSITION:2, percent) 95 &gt; if{ 0 } els{ 100 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<Template Name="DC_Pilot_Head">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Pilot_HeadAction</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(E:ABSOLUTE TIME, second) 6 % 25 *</ANIM_CODE>
+	  </UseTemplate>
+</Template>
+
+<!-- <Template Name="DC_WSO_Head"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>WSO_HeadAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(E:ABSOLUTE TIME, second) 8 % 25 *</ANIM_CODE> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Refuel_Door"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>RefuelDoorAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(L:Refuel Switch, bool) } if{ 100 } els{ 0 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_JFS_Starter"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>JFS_StarterAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>50</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(L:JFS_Starter, bool) } if{ 50 } els{ 0 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Tailhook"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>Tailhook_HandleAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>50</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(L:Tailhook, bool ) } if{ 50 } els{ 0 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_NAVGPS"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>GPS_NAV_PUSHAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>50</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GPS DRIVES NAV1, bool ) if{ 50 } els{ 0 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Tailhook_External"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>HookCoverAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(L:Tailhook, bool ) if{ 100 } els{ 0 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_CTire"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>CTireAction</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:CENTER WHEEL ROTATION ANGLE, radians)</ANIM_CODE> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+
+<Template Name="DC_Bogie">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>BogieLeft</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:AIRSPEED INDICATED, knots) 170 &gt;
+                 (A:INCIDENCE ALPHA,Degrees) 5 &gt; &amp;
+                 (A:SIM ON GROUND, bool) &amp;
+                 if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>100</ANIM_LAG>
+	  </UseTemplate>
+</Template>
+
+
+<!-- <Template Name="DC_Concorde_Fuel_Transfer_Switch"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>Fuel_Transfer_Switch</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>50</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>25 (L:Fuel_Transfer_Switch, enum) 25 * +</ANIM_CODE> -->
+      <!-- <ANIM_LAG>100</ANIM_LAG> -->
+	  <!-- </UseTemplate> -->
+<!-- </Template> -->
+
+
+<Template Name="DC_Concorde_Moving_Walls">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Cockpit_Moving_Walls</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:AIRSPEED MACH, Mach) 50 *</ANIM_CODE>
+      <ANIM_LAG>100</ANIM_LAG>
+	  </UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Cabin_Door">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>FLIGHT_DECK_DOOR</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:Cabin_Door_Switch, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>100</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+
+<Template Name="DC_Concorde_Landing_Light_Left_Wing">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Left_landing_light_wing</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SWITCH_EXTEND_MAIN_LANDING, BOOL) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Landing_Light_Left">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Left_landing_light</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SWITCH_EXTEND_SHORT_LANDING, Bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Landing_Light_Right">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Right_landing_light</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SWITCH_EXTEND_SHORT_LANDING, Bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Landing_Light_Right_Wing">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Right_landing_light_wing</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SWITCH_EXTEND_MAIN_LANDING, Bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+
+<Template Name="DC_Concorde_Spill_Doors_Left">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_Doors_Left_FrontA</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SPILL_POSITION1, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Spill_Doors_LeftA">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_Doors_Left_FrontB</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SPILL_POSITION2, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Spill_Doors_Right">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_Doors_Right_FrontA</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SPILL_POSITION3, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Spill_Doors_RightB">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_Doors_Right_FrontB</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:SPILL_POSITION4, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+
+<Template Name="DC_Concorde_Cooling_Doors_Left">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Spill_Doors_Left</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:1, Percent) 1 &gt; (A:SIM ON GROUND, Bool) (A:GENERAL ENG THROTTLE LEVER POSITION:1, Percent) 85 &gt; &amp; or if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Cooling_Doors_LeftA">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Spill_Doors_LeftA</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:2, Percent) 1 &gt; (A:SIM ON GROUND, Bool) (A:GENERAL ENG THROTTLE LEVER POSITION:2, Percent) 85 &gt; &amp; or if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Cooling_Doors_Right">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Spill_Doors_Right</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:3, Percent) 1 &gt; (A:SIM ON GROUND, Bool) (A:GENERAL ENG THROTTLE LEVER POSITION:3, Percent) 85 &gt; &amp; or if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Cooling_Doors_RightB">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Spill_Doors_RightB</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:4, Percent) 1 &gt; (A:SIM ON GROUND, Bool) (A:GENERAL ENG THROTTLE LEVER POSITION:4, Percent) 85 &gt; &amp; or if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+
+<Template Name="DC_Concorde_Inlet_Ramps_LeftA">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_ramps_left_front</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:RAMPS_POSITION1, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Inlet_Ramps_LeftB">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_ramps_left_frontB</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:RAMPS_POSITION2, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Inlet_Ramps_RightA">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_ramps_right_front</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:RAMPS_POSITION3, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Inlet_Ramps_RightB">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_ramps_right_frontB</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:RAMPS_POSITION4, Percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Inlet_doors_left_back">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_doors_left_back</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:RAMPS_POSITION1, Percent) (L:RAMPS_POSITION2, Percent) + 2 /</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Inlet_doors_right_back">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Inlet_doors_right_back</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:RAMPS_POSITION3, Percent) (L:RAMPS_POSITION4, Percent) + 2 /</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_ToiletDoor">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Toilet_Door</ANIM_NAME>
+	  <ANIM_LENGTH>50</ANIM_LENGTH>
+      <ANIM_CODE>(L:Toilet_Door_Handle, bool) if{ 50 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_ToiletFlush">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Toilet_Flush</ANIM_NAME>
+	  <ANIM_LENGTH>50</ANIM_LENGTH>
+      <ANIM_CODE>(L:Toilet_Flush, bool) (L:Toilet_Lid, bool) ! &amp; if{ 50 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_ToiletLid">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Toilet_Lid</ANIM_NAME>
+	  <ANIM_LENGTH>50</ANIM_LENGTH>
+      <ANIM_CODE>(L:Toilet_Lid, bool) if{ 50 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Passenger_Viz">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Passenger_Viz</ANIM_NAME>
+	  <ANIM_LENGTH>50</ANIM_LENGTH>
+      <ANIM_CODE>(L:Passenger_Viz, bool) if{ 50 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+<Template Name="DC_Concorde_Forward_Baggage_Door">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>FORWARD_BAGGAGE_DOOR_OUTER</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:FORWARD_BAGGAGE_DOOR_OPEN, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Main_Exit">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Main_Exit_Door</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TOGGLE_AIRCRAFT_EXIT, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<!-- <Template Name="DC_Concorde_PILOT_PITCH"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>PILOT_PITCH</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(L:PILOT_PITCH_CTRL, bool) if{ 40 } els{ 0 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>20</ANIM_LAG> -->
+	<!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<!-- <Template Name="DC_Concorde_PILOT_PITCH_CTRL"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>PILOT_PITCH_CTRL</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(L:PILOT_PITCH_CTRL, bool) if{ 100 } els{ 0 }</ANIM_CODE> -->
+      <!-- <ANIM_LAG>20</ANIM_LAG> -->
+	<!-- </UseTemplate> -->
+<!-- </Template> -->
+
+<Template Name="DC_Concorde_REV_BUCKET">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_1</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:1, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REV_BUCKET_2">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_2</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:1, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REV_BUCKET_3">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_3</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:2, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REV_BUCKET_4">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_4</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:2, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REV_BUCKET_5">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_5</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:3, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REV_BUCKET_6">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_6</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:3, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REV_BUCKET_7">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_7</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:4, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REV_BUCKET_8">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Reverse_Bucket_8</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:TURB ENG REVERSE NOZZLE PERCENT:4, percent)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Overhead_Light">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Overhead_light</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:LIGHT CABIN POWER SETTING:4, PERCENT) 1 &gt; (A:LIGHT CABIN POWER SETTING:10, PERCENT) 1 &gt; or if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_REVERSE_THRUST">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>FLIGHT_REV_ARM</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:GENERAL ENG REVERSE THRUST ENGAGED, bool)</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+<Template Name="DC_Concorde_Barber_Pole">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Barber_Pole</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:CONCORDE_ENVELOPE_LIMITS, knots) 250 - 550 250 - / 100 *</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+<Template Name="DC_Concorde_Barber_Pole_Mach">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Barber_Pole_Mach</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:CONCORDE_ENVELOPE_LIMITS_M, mach) 1.0 - 2.0 1.0 - / 100 *</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_ASI_Reminder_Knob">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>ASI_Reminder_Knob</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:ASI_Reminder_Knob, knots) 1.0 - 2.0 1.0 - / 100 *</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Airspeed_Reminder">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>ASI_Reminder_Knob</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:Airspeed_Reminder, knots) 1.0 - 2.0 1.0 - / 100 *</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Vortex_Left">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Vortex_Left</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:GENERAL ENG RPM:1,degrees per second) (E:ABSOLUTE TIME, second) * 360 % 360 /</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DC_Vortex_Right">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Vortex_Right</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:GENERAL ENG RPM:1,degrees per second) (E:ABSOLUTE TIME, second) * 360 % 360 /</ANIM_CODE>
+  </UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_Captain_Window">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Captain_Window_Parent</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:Window_opener, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+<Template Name="DC_Concorde_Captain_Window_opener">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Window_opener</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:Window_opener, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+<Template Name="DC_Concorde_FO_Window">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>FO_Window_Parent</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:Window_opener_FO, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+<Template Name="DC_Concorde_FO_Window_opener">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>Window_opener_FO</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(L:Window_opener_FO, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+
+<Template Name="DC_COCKPIT_FRONT_GLASS">
+  <UseTemplate Name="DCDesigns_GT_Animation">
+      <ANIM_NAME>COCKPIT_FRONT_GLASS</ANIM_NAME>
+	  <ANIM_LENGTH>100</ANIM_LENGTH>
+      <ANIM_CODE>(A:FLAPS HANDLE PERCENT, per cent) 1 &gt; if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_LAG>20</ANIM_LAG>
+	</UseTemplate>
+</Template>
+
+</ModelBehaviors>
