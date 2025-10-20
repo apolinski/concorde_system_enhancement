@@ -727,13 +727,10 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
                 }
                 break;
             case AP_Vert_Mode.ALT_ACQ:
-                SimVar.SetSimVarValue("L:AP_PIT_IAS_HOLD_SEL_VAL", "knots", SimVar.GetSimVarValue("L:IAS_AP_VALUE", "knots"));
-                this._pitiasHold = true;
                 this.setRAltOff();
                 this.setAltOff();
                 this.setVsOn();
-                this.apply_pit_ias_hold_values();
-                // this.apply_alt_delta_values(3000, 1000);
+                this.apply_alt_delta_values(3000, 1000);
                 this.ap_vert_value = parseInt(SimVar.GetSimVarValue("L:AP_PIT_IAS_HOLD_SEL_VAL", "knots")) + " KT";
                 if (parseInt(SimVar.GetSimVarValue("INDICATED ALTITUDE", "feet")) < SimVar.GetSimVarValue("L:ALT_AP_VALUE", "feet")+100 && parseInt(SimVar.GetSimVarValue("INDICATED ALTITUDE", "feet")) > SimVar.GetSimVarValue("L:ALT_AP_VALUE", "feet")-100) {
                     this.set_AP_Vert_Mode(AP_Vert_Mode.ALT_HOLD);
@@ -853,20 +850,10 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
                 this.ap_long_value = parseInt(SimVar.GetSimVarValue("L:AP_PIT_IAS_HOLD_SEL_VAL", "knots")) + " KT";
                 break;
             case AP_Long_Mode.IASACQ:
-                if(this.AP_Vert_Mode === AP_Vert_Mode.ALT_ACQ && Simplane.getAltitude() < SimVar.GetSimVarValue("L:ALT_AP_VALUE", "feet") - 1000){
-                    this.setIasOn();
-                    SimVar.SetSimVarValue("K:AP_SPD_VAR_SET", "knots", Simplane.getIndicatedSpeed()+20);
-                }
-                else if(this.AP_Vert_Mode === AP_Vert_Mode.ALT_ACQ && Simplane.getAltitude() > SimVar.GetSimVarValue("L:ALT_AP_VALUE", "feet") + 1000){
-                    this.setIasOn();
-                    SimVar.SetSimVarValue("K:AP_SPD_VAR_SET", "knots", Simplane.getIndicatedSpeed()-20);
-                }
-                else{
-                    this.setIasOn();
-                    SimVar.SetSimVarValue("K:AP_SPD_VAR_SET", "knots", parseInt(SimVar.GetSimVarValue("L:IAS_AP_VALUE", "knots")));
-                }
+                this.setIasOn();
+                SimVar.SetSimVarValue("K:AP_SPD_VAR_SET", "knots", parseInt(SimVar.GetSimVarValue("L:IAS_AP_VALUE", "knots")));
                 this.ap_long_value = SimVar.GetSimVarValue("L:IAS_AP_VALUE", "knots").toFixed(0) + " KT";
-                if (this.AP_Vert_Mode != AP_Vert_Mode.ALT_ACQ && parseInt(Simplane.getIndicatedSpeed()) === SimVar.GetSimVarValue("L:IAS_AP_VALUE", "knots")) {
+                if (parseInt(Simplane.getIndicatedSpeed()) === SimVar.GetSimVarValue("L:IAS_AP_VALUE", "knots")) {
                     this.set_AP_Long_Mode(AP_Long_Mode.IASHOLD);
                 }
                 break;
@@ -918,9 +905,9 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
                 this.setMachOn();
                 // let deltaAltitude = parseInt(SimVar.GetSimVarValue("L:ALT_AP_VALUE", "feet") - Simplane.getAltitude());
                 // SimVar.SetSimVarValue("K:AP_MACH_VAR_SET_EX1", "mach", 2+(this.getSuperCruiseSpeed() * 1000000 < 2000000 ? this.getSuperCruiseSpeed() * 1000000 : 2000000) + (deltaAltitude >= 500 ? 30000 : (deltaAltitude < 0 ? 0 : deltaAltitude / 500 * 30000)));
-                this.SetMachVal(2.04);
+                this.SetMachVal(2.02);
                 // this.ap_long_value = (this.getSuperCruiseSpeed() < 2 ? this.getSuperCruiseSpeed() : 2).toFixed(2) + " M";
-                this.ap_long_value = "2.04 M";
+                this.ap_long_value = "2.02 M";
                 break;
             case AP_Long_Mode.MACHSEL:
                 let mach = SimVar.GetSimVarValue("L:MACH_AP_VALUE", "mach");
@@ -1358,13 +1345,13 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
         if (this.AP_Long_Mode !== AP_Long_Mode.MACHHOLD) {
             this._MachHold = false;
         }
-        if (this.AP_Vert_Mode !== AP_Vert_Mode.PIT_IAS_HOLD && this.AP_Vert_Mode !== AP_Vert_Mode.ALT_ACQ) {
+        if (this.AP_Vert_Mode !== AP_Vert_Mode.PIT_IAS_HOLD) {
             this._pitiasHold = false;
         }
         if (this.AP_Vert_Mode !== AP_Vert_Mode.PIT_MACH_HOLD) {
             this._pitMachHold = false;
         }
-        if (this.AP_Vert_Mode !== AP_Vert_Mode.PIT_IAS_HOLD && this.AP_Vert_Mode !== AP_Vert_Mode.PIT_MACH_HOLD && this.AP_Vert_Mode !== AP_Vert_Mode.ALT_ACQ) {
+        if (this.AP_Vert_Mode !== AP_Vert_Mode.PIT_IAS_HOLD && this.AP_Vert_Mode !== AP_Vert_Mode.PIT_MACH_HOLD) {
             SimVar.SetSimVarValue("L:AP_PIT_HOLD_FPM", "feet per minute", parseInt(Simplane.getVerticalSpeed()));
         }
         if (this.AP_Vert_Mode !== AP_Vert_Mode.MAX_CLIMB && this.AP_Vert_Mode !== AP_Vert_Mode.MAX_CRUISE) {
