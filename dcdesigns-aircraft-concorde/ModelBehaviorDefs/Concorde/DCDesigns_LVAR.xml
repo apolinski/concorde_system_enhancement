@@ -265,8 +265,6 @@
 	</UseTemplate>
 </Template>
 
-
-
 <Template Name="DC_Concorde_Spill_Doors_Left">
   <UseTemplate Name="DCDesigns_GT_Animation">
       <ANIM_NAME>Inlet_Doors_Left_FrontA</ANIM_NAME>
@@ -551,14 +549,14 @@
 	</UseTemplate>
 </Template>
 
-<Template Name="DC_Concorde_REVERSE_THRUST">
-  <UseTemplate Name="DCDesigns_GT_Animation">
-      <ANIM_NAME>FLIGHT_REV_ARM</ANIM_NAME>
-	  <ANIM_LENGTH>100</ANIM_LENGTH>
-      <ANIM_CODE>(A:GENERAL ENG REVERSE THRUST ENGAGED, bool)</ANIM_CODE>
-      <ANIM_LAG>20</ANIM_LAG>
-	</UseTemplate>
-</Template>
+<!-- <Template Name="DC_Concorde_REVERSE_THRUST"> -->
+  <!-- <UseTemplate Name="DCDesigns_GT_Animation"> -->
+      <!-- <ANIM_NAME>FLIGHT_REV_ARM</ANIM_NAME> -->
+	  <!-- <ANIM_LENGTH>100</ANIM_LENGTH> -->
+      <!-- <ANIM_CODE>(A:GENERAL ENG REVERSE THRUST ENGAGED, bool)</ANIM_CODE> -->
+      <!-- <ANIM_LAG>20</ANIM_LAG> -->
+	<!-- </UseTemplate> -->
+<!-- </Template> -->
 
 
 <Template Name="DC_Concorde_Barber_Pole">
@@ -618,7 +616,7 @@
   <UseTemplate Name="DCDesigns_GT_Animation">
       <ANIM_NAME>Captain_Window_Parent</ANIM_NAME>
 	  <ANIM_LENGTH>100</ANIM_LENGTH>
-      <ANIM_CODE>(L:Window_opener, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_CODE>(L:Window_opener, bool) (A:AIRSPEED INDICATED, knots) 40 &lt; and if{ 100 } els{ 0 }</ANIM_CODE>
       <ANIM_LAG>20</ANIM_LAG>
 	</UseTemplate>
 </Template>
@@ -637,7 +635,7 @@
   <UseTemplate Name="DCDesigns_GT_Animation">
       <ANIM_NAME>FO_Window_Parent</ANIM_NAME>
 	  <ANIM_LENGTH>100</ANIM_LENGTH>
-      <ANIM_CODE>(L:Window_opener_FO, bool) if{ 100 } els{ 0 }</ANIM_CODE>
+      <ANIM_CODE>(L:Window_opener_FO, bool) (A:AIRSPEED INDICATED, knots) 40 &lt; and if{ 100 } els{ 0 }</ANIM_CODE>
       <ANIM_LAG>20</ANIM_LAG>
 	</UseTemplate>
 </Template>

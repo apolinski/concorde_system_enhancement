@@ -63,6 +63,359 @@
 
 			
   <!-- ########################################################## -->	
+
+ <Component ID="MULTIPLAYER_MISC">
+		<Update Frequency="240">				
+		(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; and (A:AIRSPEED INDICATED, knots) 300 &lt; and if{ 1 (&gt;A:LIGHT LOGO:3, Bool) 100 * } els{ 0 (&gt;A:LIGHT LOGO:3, Bool) 100 * }
+		(A:GENERAL ENG PCT MAX RPM:1, percent) 99.5 &gt; (E:TIME OF DAY, enum) 1 &gt; and if{ 1 (&gt;A:LIGHT LOGO:4, Bool) 100 * } els{ 0 (&gt;A:LIGHT LOGO:4, Bool) 100 * }
+		(A:GENERAL ENG PCT MAX RPM:1, percent) 99.0 &lt; (A:GENERAL ENG PCT MAX RPM:1, percent) 10.0 &gt; and (A:SIM ON GROUND, bool) ! and if{ 1 (&gt;A:LIGHT LOGO:5, Bool) 100 * } els{ 0 (&gt;A:LIGHT LOGO:5, Bool) 100 * }
+		</Update>        
+	</Component> 
+			
+  <!-- ########################################################## -->	
+
+
+  
+<Component ID="CIVA_INS">
+      <Component ID="MCU">
+        <Component ID="INS_ANNUNCIATOR_MSU_READYNAV" Node="INS_ANNUNCIATOR_MSU_READYNAV">
+          <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+            <PART_ID>INS_ANNUNCIATOR_MSU_READYNAV</PART_ID>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_MSU_READYNAV, bool)</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_ANNUNCIATOR_MSU_BATT" Node="INS_ANNUNCIATOR_MSU_BATT">
+          <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
+            <PART_ID>INS_ANNUNCIATOR_MSU_BATT</PART_ID>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_MSU_BATT, bool)</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_KNOB_MODE_SELECTOR" Node="INS_KNOB_MODE_SELECTOR">
+          <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">  
+            <PART_ID>INS_KNOB_MODE_SELECTOR</PART_ID>
+            <NODE_ID>INS_KNOB_MODE_SELECTOR</NODE_ID>
+            <ANIM_NAME>INS_KNOB_MODE_SELECTOR</ANIM_NAME>
+            <ANIM_CODE>(L:BR_INS_KNOB_MODE_SELECTOR) 25 *</ANIM_CODE>
+            <CLOCKWISE_CODE>(L:BR_INS_KNOB_MODE_SELECTOR, number) ++ 4 min (&gt;L:BR_INS_KNOB_MODE_SELECTOR,number) </CLOCKWISE_CODE>
+            <ANTICLOCKWISE_CODE>(L:BR_INS_KNOB_MODE_SELECTOR, number) -- 0 max (&gt;L:BR_INS_KNOB_MODE_SELECTOR,number) </ANTICLOCKWISE_CODE>
+            <TOOLTIP_TITLE>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_MODE_SELECTOR_TITLE</TOOLTIP_TITLE>
+            <TT_DESCRIPTION_ID>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_MODE_SELECTOR_ACTION</TT_DESCRIPTION_ID>
+          </UseTemplate>
+        </Component>
+      </Component>
+
+      <Component ID="CDU">
+        <!-- Initialise the annunciators -->
+        <UseTemplate Name="ASOBO_GT_Update">
+					<UPDATE_ONCE>True</UPDATE_ONCE>
+					<UPDATE_CODE>
+            0 (&gt;L:BR_INS_ANNUNCIATOR_TEST,bool)
+
+            0 (&gt;L:BR_INS_ANNUNCIATOR_CDU_ALERT,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_CDU_BATT,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_CDU_WARN,bool)
+
+            0 (&gt;L:BR_INS_ANNUNCIATOR_READYNAV,bool)
+
+            0 (&gt;L:BR_INS_ANNUNCIATOR_TK_CHG,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_INSERT,bool)
+
+            0 (&gt;L:BR_INS_ANNUNCIATOR_1,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_2,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_3,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_4,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_5,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_6,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_7,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_8,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_9,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_0,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_HOLD,bool)
+            0 (&gt;L:BR_INS_ANNUNCIATOR_CLEAR,bool)
+            
+            0 (&gt;L:BR_INS_ANNUNCIATOR_REMOTE,bool)
+            0 (&gt;L:BR_INS_BUTTON_REMOTE,bool)
+
+            1 (&gt;L:BR_INS_KNOB_AUTOMAN,bool)
+
+            0 (&gt;L:BR_INS_BUTTON_REMOTE_LOCK,bool)
+
+            0 (&gt;L:BR_INS_KNOB_WPT,number)
+
+          </UPDATE_CODE>
+				</UseTemplate>
+        <Component ID="INS_KNOB_DIM" Node="INS_KNOB_DIM">
+          <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+            <PART_ID>INS_KNOB_DIM</PART_ID>
+            <NODE_ID>INS_KNOB_DIM</NODE_ID>
+            <ANIM_NAME>INS_KNOB_DIM</ANIM_NAME>
+            <ANIM_CODE>100 100 9 / (L:BR_INS_KNOB_DIM) * -</ANIM_CODE>
+            <CLOCKWISE_CODE>(L:BR_INS_KNOB_DIM, number) -- 0 max (&gt;L:BR_INS_KNOB_DIM,number)</CLOCKWISE_CODE>
+            <ANTICLOCKWISE_CODE>(L:BR_INS_KNOB_DIM, number) ++ 9 min (&gt;L:BR_INS_KNOB_DIM,number)</ANTICLOCKWISE_CODE>
+            <TOOLTIP_TITLE>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_DIM_TITLE</TOOLTIP_TITLE>
+            <TT_DESCRIPTION_ID>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_DIM_ACTION</TT_DESCRIPTION_ID>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_KNOB_WPT" Node="INS_KNOB_WPT">
+          <UseTemplate Name="ASOBO_GT_Knob_Infinite">
+            <PART_ID>INS_KNOB_WPT</PART_ID>
+            <NODE_ID>INS_KNOB_WPT</NODE_ID>
+            <ANIM_NAME>INS_KNOB_WPT</ANIM_NAME>
+            <ROTATION_SPEED>36</ROTATION_SPEED>
+            <CLOCKWISE_CODE> 
+              (&gt;H:BR_INS_KNOB_WPT_PLUS)
+              (L:BR_INS_KNOB_WPT,number) 36 + dnor (&gt;L:BR_INS_KNOB_WPT)
+             </CLOCKWISE_CODE>
+            <ANTICLOCKWISE_CODE> 
+              (&gt;H:BR_INS_KNOB_WPT_MINUS)
+              (L:BR_INS_KNOB_WPT,number) 36 - dnor (&gt;L:BR_INS_KNOB_WPT)
+             </ANTICLOCKWISE_CODE>
+            <!-- <TOOLTIP_TITLE>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_WPT_TITLE</TOOLTIP_TITLE>
+            <TT_DESCRIPTION_ID>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_WPT_ACTION</TT_DESCRIPTION_ID> -->
+            <TOOLTIPID>CIVA INS WPT: (%( (L:BR_INS_KNOB_WPT) 36 /)%!d!) </TOOLTIPID>
+            
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_KNOB_DATA_SELECTOR" Node="INS_KNOB_DATA_SELECTOR">
+          <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+            <PART_ID>INS_KNOB_DATA_SELECTOR</PART_ID>
+            <NODE_ID>INS_KNOB_DATA_SELECTOR</NODE_ID>
+            <ANIM_NAME>INS_KNOB_DATA_SELECTOR</ANIM_NAME>
+            <ANIM_CODE>100 8.5 / (L:BR_INS_KNOB_DATA_SELECTOR) *</ANIM_CODE>
+            <CLOCKWISE_CODE>(L:BR_INS_KNOB_DATA_SELECTOR, number) ++ 8 min (&gt;L:BR_INS_KNOB_DATA_SELECTOR,number) </CLOCKWISE_CODE>
+            <ANTICLOCKWISE_CODE>(L:BR_INS_KNOB_DATA_SELECTOR, number) -- 0 max (&gt;L:BR_INS_KNOB_DATA_SELECTOR,number) </ANTICLOCKWISE_CODE>
+            <!-- <TOOLTIP_TITLE>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_DATA_SELECTOR_TITLE</TOOLTIP_TITLE>
+            <TT_DESCRIPTION_ID>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_DATA_SELECTOR_ACTION</TT_DESCRIPTION_ID> -->
+            <TOOLTIPID>CIVA INS DATA SELECTOR</TOOLTIPID>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_KNOB_AUTOMAN" Node="INS_KNOB_AUTOMAN">
+          <UseTemplate Name="ASOBO_GT_Knob_Finite_Code">
+            <PART_ID>INS_KNOB_AUTOMAN</PART_ID>
+            <NODE_ID>INS_KNOB_AUTOMAN</NODE_ID>
+            <ANIM_NAME>INS_KNOB_AUTOMAN</ANIM_NAME>
+            <ANIM_CODE>(L:BR_INS_KNOB_AUTOMAN) 1 - 100 *</ANIM_CODE>
+            <CLOCKWISE_CODE>(L:BR_INS_KNOB_AUTOMAN, number) ++ 2 min (&gt;L:BR_INS_KNOB_AUTOMAN,number) </CLOCKWISE_CODE>
+            <ANTICLOCKWISE_CODE>(L:BR_INS_KNOB_AUTOMAN, number) -- 1 max (&gt;L:BR_INS_KNOB_AUTOMAN,number) </ANTICLOCKWISE_CODE>
+            <!-- <TOOLTIP_TITLE>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_AUTOMAN_TITLE</TOOLTIP_TITLE>
+            <TT_DESCRIPTION_ID>COCKPIT.TOOLTIPSV2.CIVA_INS_KNOB_AUTOMAN_ACTION</TT_DESCRIPTION_ID> -->
+            <TOOLTIPID>%((L:BR_INS_KNOB_AUTOMAN, number) 1 &gt;)%{if}CIVA INS AUTOMAN: AUTOMATIC%{else}CIVA INS AUTOMAN: MANUAL%{end}</TOOLTIPID>
+          </UseTemplate>
+        </Component>
+        
+        <Component ID="INSSCREEN_MAIN" Node="INSSCREEN_MAIN">
+          <PART_ID>INSSCREEN_MAIN</PART_ID>
+        </Component>
+        <Component ID="INSSCREEN_TOFROM" Node="INSSCREEN_TOFROM">
+          <PART_ID>INSSCREEN_TOFROM</PART_ID>
+        </Component>
+
+        <Component ID="INS_BUTTON_HOLD" Node="CIVA_INS_HOLD">
+          <UseTemplate Name="ASOBO_GT_Switch_Code">
+            <PART_ID>CIVA_INS_HOLD</PART_ID>
+            <ANIM_NAME>CIVA_INS_HOLD</ANIM_NAME>
+            <ANIM_CODE>(L:BR_INS_BUTTON_HOLD, Bool) 100 *</ANIM_CODE>
+            <NODE_ID>CIVA_INS_HOLD</NODE_ID>
+            <LEFT_SINGLE_CODE> 
+              (&gt;H:BR_INS_BUTTON_HOLD) 
+              (L:BR_INS_BUTTON_HOLD, Bool) ! (&gt;L:BR_INS_BUTTON_HOLD, Bool)
+            </LEFT_SINGLE_CODE>
+            <TOOLTIPID>%((L:BR_INS_BUTTON_HOLD, Bool))%{if}CIVA INS HOLD: HOLD%{else}CIVA INS HOLD: OFF%{end}</TOOLTIPID>
+          </UseTemplate>
+          <UseTemplate Name = "ASOBO_GT_Emissive_Gauge">
+            <EMISSIVE_CODE>(L:BR_INS_BUTTON_HOLD, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+
+        <Component ID="INS_BUTTON_REMOTE" Node="CIVA_INS_REMOTE">
+          <UseTemplate Name="ASOBO_GT_Switch_Code">
+            <PART_ID>CIVA_INS_REMOTE</PART_ID>
+            <ANIM_NAME>CIVA_INS_REMOTE</ANIM_NAME>
+            <ANIM_CODE>(L:BR_INS_BUTTON_REMOTE, Bool) 100 *</ANIM_CODE>
+            <NODE_ID>CIVA_INS_REMOTE</NODE_ID>
+            <LEFT_SINGLE_CODE> 
+              (&gt;H:BR_INS_BUTTON_REMOTE)
+              (L:BR_INS_BUTTON_REMOTE_LOCK,bool) ! if{ 
+                (L:BR_INS_BUTTON_REMOTE, Bool) ! (&gt;L:BR_INS_BUTTON_REMOTE, Bool)
+               }
+            </LEFT_SINGLE_CODE>
+            <TOOLTIPID>%((L:BR_INS_BUTTON_REMOTE, Bool))%{if}CIVA INS REMOTE: LOAD%{else}CIVA INS REMOTE: OFF%{end}</TOOLTIPID>
+          </UseTemplate>
+          <UseTemplate Name = "ASOBO_GT_Emissive_Gauge">
+            <EMISSIVE_CODE>(L:BR_INS_BUTTON_REMOTE, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+
+        <Component ID="INS_BUTTON_TK_CHG" Node="INS_BUTTON_TK_CHG">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_TK_CHG</PART_ID>
+            <ANIM_NAME>INS_BUTTON_TK_CHG</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_TK_CHG</NODE_ID>
+            <LEFT_SINGLE_CODE>
+              (L:BR_INS_BUTTON_TK_CHG, number) ++ 2 min (&gt;L:BR_INS_BUTTON_TK_CHG,number) 
+              (L:BR_INS_BUTTON_TK_CHG, number) 2 == if{ 0 (&gt;L:BR_INS_BUTTON_TK_CHG,number) }
+              (&gt;H:BR_INS_BUTTON_TK_CHG)
+            </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_TK_CHG, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+            <!-- (A:LIGHT POTENTIOMETER:1,percent over 100)  -->
+          </UseTemplate>
+        </Component>
+        <!-- Insert key normally lights while data is being loaded and goes out either on final INSERT push or CLEAR push -->
+        <Component ID="INS_BUTTON_INSERT" Node="INS_BUTTON_INSERT">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_INSERT</PART_ID>
+            <ANIM_NAME>INS_BUTTON_INSERT</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_INSERT</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_INSERT) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_INSERT, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <!-- ALERT lamp lights amber two minutes before reaching waypoint during flight. Light goes out when switches to next wpt -->
+        <Component ID="INS_BUTTON_ALERT" Node="INS_BUTTON_ALERT">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_ALERT</PART_ID>
+            <ANIM_NAME>INS_BUTTON_ALERT</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_ALERT</NODE_ID>
+            <LEFT_SINGLE_CODE>
+              (L:BR_INS_BUTTON_ALERT, bool) ! (&gt;L:BR_INS_BUTTON_ALERT, bool)
+              (&gt;H:BR_INS_BUTTON_ALERT)
+            </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_CDU_ALERT, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_BATT" Node="INS_BUTTON_BATT">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_BATT</PART_ID>
+            <ANIM_NAME>INS_BUTTON_BATT</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_BATT</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_BATT) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_CDU_BATT, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <!-- WARN lamp lights rred whern the INS detects out of tolerance condition, operator error. Either continuous or intermittent -->
+        <!-- Until it is reset by the TEST switch -->
+        <Component ID="INS_BUTTON_WARN" Node="INS_BUTTON_WARN">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_WARN</PART_ID>
+            <ANIM_NAME>INS_BUTTON_WARN</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_WARN</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_WARN) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_CDU_WARN, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+
+        <!-- Keyboard illumintation is controlled by a cabin lighting control -->
+        <Component ID="INS_BUTTON_1" Node="INS_BUTTON_1">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_1</PART_ID>
+            <ANIM_NAME>INS_BUTTON_1</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_1</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_1) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_1, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_2" Node="INS_BUTTON_2">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_2</PART_ID>
+            <ANIM_NAME>INS_BUTTON_2</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_2</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_2N) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_2, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_3" Node="INS_BUTTON_3">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_3</PART_ID>
+            <ANIM_NAME>INS_BUTTON_3</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_3</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_3) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_3, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_4" Node="INS_BUTTON_4">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_4</PART_ID>
+            <ANIM_NAME>INS_BUTTON_4</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_4</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_4W) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_4, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_5" Node="INS_BUTTON_5">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_5</PART_ID>
+            <ANIM_NAME>INS_BUTTON_5</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_5</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_5) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_5, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_6" Node="INS_BUTTON_6">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_6</PART_ID>
+            <ANIM_NAME>INS_BUTTON_6</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_6</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_6E) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_6, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_7" Node="INS_BUTTON_7">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_7</PART_ID>
+            <ANIM_NAME>INS_BUTTON_7</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_7</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_7) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_7, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_8" Node="INS_BUTTON_8">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_8</PART_ID>
+            <ANIM_NAME>INS_BUTTON_8</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_8</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_8S) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_8, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_9" Node="INS_BUTTON_9">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_9</PART_ID>
+            <ANIM_NAME>INS_BUTTON_9</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_9</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_9) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_9, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_HOLD" Node="INS_BUTTON_HOLD">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_HOLD</PART_ID>
+            <ANIM_NAME>INS_BUTTON_HOLD</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_HOLD</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_HOLD) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_TK_CHG, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_0_DTK" Node="INS_BUTTON_0_DTK">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_0_DTK</PART_ID>
+            <ANIM_NAME>INS_BUTTON_0_DTK</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_0_DTK</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_0_DTK) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_0, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+        <Component ID="INS_BUTTON_CLEAR" Node="INS_BUTTON_CLEAR">
+          <UseTemplate Name="ASOBO_GT_Push_Button_Emissive">
+            <PART_ID>INS_BUTTON_CLEAR</PART_ID>
+            <ANIM_NAME>INS_BUTTON_CLEAR</ANIM_NAME>
+            <NODE_ID>INS_BUTTON_CLEAR</NODE_ID>
+            <LEFT_SINGLE_CODE> (&gt;H:BR_INS_BUTTON_CLEAR) </LEFT_SINGLE_CODE>
+            <EMISSIVE_CODE>(L:BR_INS_ANNUNCIATOR_CLEAR, bool) (L:BR_INS_ANNUNCIATOR_TEST, bool) + (A:LIGHT POTENTIOMETER:10,percent over 100) *</EMISSIVE_CODE>
+          </UseTemplate>
+        </Component>
+      </Component>
+
+    </Component>  
   
     <Component ID="INS">
 
@@ -797,8 +1150,8 @@
         <ANIM_NAME>Needle_CG</ANIM_NAME>
         <NODE_ID>Needle_CG</NODE_ID>
         <UNITS>percent</UNITS>
-        <MIN_VALUE>48.50</MIN_VALUE>
-        <MAX_VALUE>61.50</MAX_VALUE>
+        <MIN_VALUE>50</MIN_VALUE>
+        <MAX_VALUE>61</MAX_VALUE>
         <SIMVAR>CG PERCENT</SIMVAR>
       </UseTemplate>
     </Component>
@@ -809,8 +1162,8 @@
         <ANIM_NAME>Mach_CoG_Needle</ANIM_NAME>
         <NODE_ID>Mach_CoG_Needle</NODE_ID>
         <UNITS>percent</UNITS>
-        <MIN_VALUE>48.50</MIN_VALUE>
-        <MAX_VALUE>61.50</MAX_VALUE>
+        <MIN_VALUE>50</MIN_VALUE>
+        <MAX_VALUE>61</MAX_VALUE>
         <SIMVAR>CG PERCENT</SIMVAR>
       </UseTemplate>
     </Component>
@@ -12308,13 +12661,31 @@
 
       <UseTemplate Name="DCDesigns_Emissive">
         <NODE_ID>MCG</NODE_ID>
-        <EMISSIVE_CODE>(A:CG PERCENT, percent) 60 &gt; (A:CG PERCENT, percent) 51 &lt; if{ 1.0 } els{ 0 }</EMISSIVE_CODE>
+        <EMISSIVE_CODE>
+        <!-- (A:CG PERCENT, percent) 60 &gt; (A:CG PERCENT, percent) 51 &lt; -->
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 50 + &lt;
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 52 + &gt; or
+        if{ 1.0 } els{ 0 }
+        </EMISSIVE_CODE>
         <FAILURE>(A:LIGHT PANEL ON:1, Bool)</FAILURE>
       </UseTemplate>
 
       <UseTemplate Name="DCDesigns_Emissive">
         <NODE_ID>CG_ALERT</NODE_ID>
-        <EMISSIVE_CODE>(A:CG PERCENT, percent) 60 &gt; (A:CG PERCENT, percent) 51 &lt; if{ 1.0 } els{ 0 }</EMISSIVE_CODE>
+        <EMISSIVE_CODE>
+        <!-- (A:CG PERCENT, percent) 60 &gt; (A:CG PERCENT, percent) 51 &lt; -->
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 50.25 + &lt;
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 51.75 + &gt; or
+        if{ 1.0 } els{ 0 }
+        </EMISSIVE_CODE>
         <FAILURE>(A:LIGHT PANEL ON:1, Bool)</FAILURE>
       </UseTemplate>
 
@@ -12387,12 +12758,18 @@
       <UseTemplate Name="DCDesigns_Emissive">
         <NODE_ID>PILOT_COG_LIGHT</NODE_ID>
         <EMISSIVE_CODE>
-          (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 + &gt;
+          <!-- (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 + &gt;
           (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 - &lt; or 
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 7 18 / &gt; &amp;
           (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &gt; &amp; or &amp;
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 7 18 / &lt; &amp; (A:CG PERCENT, percent) 53.5 &gt; &amp;
-          (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &lt; &amp; (A:CG PERCENT, percent) 54 &gt; &amp; or or
+          (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &lt; &amp; (A:CG PERCENT, percent) 54 &gt; &amp; or or -->
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 50.25 + &lt;
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 51.75 + &gt; or
           if{ 1.0 } els{ 0 }
         </EMISSIVE_CODE>
         <FAILURE>(A:LIGHT PANEL ON:1, Bool)</FAILURE>
@@ -12401,12 +12778,18 @@
       <UseTemplate Name="DCDesigns_Emissive">
         <NODE_ID>ENGINEER_CG_LIGHT</NODE_ID>
         <EMISSIVE_CODE>
-          (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 + &gt;
+          <!-- (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 + &gt;
           (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 - &lt; or 
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 7 18 / &gt; &amp;
           (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &gt; &amp; or &amp;
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 7 18 / &lt; &amp; (A:CG PERCENT, percent) 53.5 &gt; &amp;
-          (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &lt; &amp; (A:CG PERCENT, percent) 54 &gt; &amp; or or
+          (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &lt; &amp; (A:CG PERCENT, percent) 54 &gt; &amp; or or -->
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 50.25 + &lt;
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 51.75 + &gt; or
           if{ 1.0 } els{ 0 }
         </EMISSIVE_CODE>
         <FAILURE>(A:LIGHT PANEL ON:1, Bool)</FAILURE>
@@ -14053,12 +14436,19 @@
       <UseTemplate Name="DCDesigns_Emissive">
         <NODE_ID>M_CG</NODE_ID>
         <EMISSIVE_CODE>
-          (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 1 + &gt;
+          <!-- (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 1 + &gt;
           (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 1 - &lt; or 
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 1 3 / &gt; &amp;
           (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 4 9 / &gt; &amp; or &amp;
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 1 3 / &lt; &amp; (A:CG PERCENT, percent) 53.5 &gt; &amp;
           (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 4 9 / &lt; &amp; (A:CG PERCENT, percent) 54 &gt; &amp; or or
+          (L:MWS_INHIBIT, Bool) ! &amp; -->
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 50 + &lt;
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 52 + &gt; or
           (L:MWS_INHIBIT, Bool) ! &amp;
           if{ 1.0 } els{ 0 }
         </EMISSIVE_CODE>
@@ -14068,12 +14458,19 @@
       <UseTemplate Name="DCDesigns_Emissive">
         <NODE_ID>CG</NODE_ID>
         <EMISSIVE_CODE>
-          (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 + &gt;
+          <!-- (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 + &gt;
           (A:CG PERCENT, percent) 51 (A:AIRSPEED MACH, mach) 4.5 * + 0.75 - &lt; or 
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 7 18 / &gt; &amp;
           (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &gt; &amp; or &amp;
           (L:TO_CG_SWITCH, bool) ! (A:AIRSPEED MACH, mach) 7 18 / &lt; &amp; (A:CG PERCENT, percent) 53.5 &gt; &amp;
           (L:TO_CG_SWITCH, bool) (A:AIRSPEED MACH, mach) 0.5 &lt; &amp; (A:CG PERCENT, percent) 54 &gt; &amp; or or
+          (L:MWS_INHIBIT, Bool) ! &amp; -->
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 50.25 + &lt;
+          (A:CG PERCENT, percent)
+          (A:AIRSPEED MACH, Mach) 0.4 - 80 * 17 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min
+          9 100 / * 51.75 + &gt; or
           (L:MWS_INHIBIT, Bool) ! &amp;
           if{ 1.0 } els{ 0 }
         </EMISSIVE_CODE>
@@ -14692,20 +15089,6 @@
     </Component>
 
 
-    <!-- <Component ID="MachCG">
-
-      <DefaultTemplateParameters>
-        <SIMVAR_POWER_SETTING>LIGHT PANEL POWER SETTING:3</SIMVAR_POWER_SETTING>
-        <FAILURE>(A:LIGHT PANEL ON:3, Bool)</FAILURE>
-      </DefaultTemplateParameters>
-
-      <UseTemplate Name="ASOBO_GT_Component_Emissive_Gauge">
-        <NODE_ID>Mach_CoG_Needle</NODE_ID>
-        <EMISSIVE_CODE>{ 100 }</EMISSIVE_CODE>
-      </UseTemplate>
-
-    </Component> -->
-
     <Component ID="Decals_Cockpit">
 
       <!-- DECALS AND CREW PANEL LIGHTS -->
@@ -14970,6 +15353,10 @@
 
       <UseTemplate Name="ASOBO_GT_Component_Emissive_Gauge">
         <NODE_ID>MACH_GAUGE_PILOT</NODE_ID>
+      </UseTemplate>
+
+      <UseTemplate Name="ASOBO_GT_Component_Emissive_Gauge">
+        <NODE_ID>Mach_CoG_Needle</NODE_ID>
       </UseTemplate>
 
       <UseTemplate Name="ASOBO_GT_Component_Emissive_Gauge">

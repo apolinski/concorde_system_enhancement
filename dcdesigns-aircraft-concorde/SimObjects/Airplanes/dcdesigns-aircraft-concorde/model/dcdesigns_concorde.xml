@@ -4,7 +4,9 @@
 
 		<LODS>
 
-		<LOD ModelFile="DCD_Concorde_LOD00.gltf" minSize="100"/>
+		<LOD ModelFile="DCD_Concorde_LOD00.gltf" minSize="30"/>
+		<LOD ModelFile="DCD_Concorde_LOD01.gltf" minSize="10"/>		
+		<LOD ModelFile="DCD_Concorde_LOD02.gltf" minSize="1"/>	
 		
 		</LODS>
 
@@ -125,20 +127,6 @@
     <UseTemplate Name="DC_Concorde_Spill_Doors_RightB">
     </UseTemplate>
 
-
-    <UseTemplate Name="DC_Concorde_Cooling_Doors_Left">
-    </UseTemplate>
-	
-    <UseTemplate Name="DC_Concorde_Cooling_Doors_LeftA">
-    </UseTemplate>
-
-    <UseTemplate Name="DC_Concorde_Cooling_Doors_Right">
-    </UseTemplate>
-	
-    <UseTemplate Name="DC_Concorde_Cooling_Doors_RightB">
-    </UseTemplate>
-
-
     <UseTemplate Name="DC_Concorde_Inlet_Ramps_LeftA">
     </UseTemplate>
 	
@@ -180,7 +168,7 @@
 	
     <UseTemplate Name="DC_Concorde_REV_BUCKET_8">
     </UseTemplate>
-
+	
     <UseTemplate Name="DC_Vortex_Left">
     </UseTemplate>
 	
@@ -336,7 +324,7 @@
 			<EMISSIVE_CODE_RIGHT2>(I:XMLVAR_AB_R2_Emissive)</EMISSIVE_CODE_RIGHT2>
           </Parameters>
 
-          <Component ID="Afterburner_can_flames" Node="Afterburner_can_flames">
+          <Component ID="AfterburnerFace1" Node="AfterburnerFace1">
             <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
               <EMISSIVE_CODE>
                 (A:TURB ENG AFTERBURNER STAGE ACTIVE:1, Number) sp0
@@ -393,29 +381,6 @@
             </UseTemplate>
           </Component>
 
-          <Component ID="afterburner_can_flamesB" Node="afterburner_can_flamesB">
-            <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
-              <EMISSIVE_CODE>#EMISSIVE_CODE_LEFT2#</EMISSIVE_CODE>
-            </UseTemplate>
-          </Component>
-		  
-		  <Component ID="afterburner_can_flamesC" Node="afterburner_can_flamesC">
-            <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
-              <EMISSIVE_CODE>#EMISSIVE_CODE_RIGHT#</EMISSIVE_CODE>
-            </UseTemplate>
-          </Component>
-		  
-		 <Component ID="afterburner_can_flamesD" Node="afterburner_can_flamesD">
-            <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
-              <EMISSIVE_CODE>#EMISSIVE_CODE_RIGHT2#</EMISSIVE_CODE>
-            </UseTemplate>
-          </Component>
-
-          <Component ID="AfterburnerFace1" Node="AfterburnerFace1">
-            <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
-              <EMISSIVE_CODE>#EMISSIVE_CODE_LEFT#</EMISSIVE_CODE>
-            </UseTemplate>
-          </Component>
 		  
 		            <Component ID="AfterburnerFace2" Node="AfterburnerFace2">
             <UseTemplate Name="ASOBO_GT_Material_Emissive_Code">
@@ -435,6 +400,36 @@
             </UseTemplate>
           </Component>
 
+
+       <Component ID="BURNER_CONE_L1" Node="L1_EngineFX">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_GUID>{70D62465-1F74-4406-B041-DA950EFF026F}</FX_GUID>
+        <FX_CODE>(A:GENERAL ENG COMBUSTION:1, bool) (A:TURB ENG AFTERBURNER:1, Bool) and if{ 1 } els{ 0 }</FX_CODE>
+      </UseTemplate>
+    </Component>
+
+       <Component ID="BURNER_CONE_L2" Node="L2_EngineFX">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_GUID>{70D62465-1F74-4406-B041-DA950EFF026F}</FX_GUID>
+        <FX_CODE>(A:GENERAL ENG COMBUSTION:2, bool) (A:TURB ENG AFTERBURNER:2, Bool) and if{ 1 } els{ 0 }</FX_CODE>
+      </UseTemplate>
+    </Component>
+
+       <Component ID="BURNER_CONE_R1" Node="R1_EngineFX">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_GUID>{70D62465-1F74-4406-B041-DA950EFF026F}</FX_GUID>
+        <FX_CODE>(A:GENERAL ENG COMBUSTION:3, bool) (A:TURB ENG AFTERBURNER:3, Bool) and if{ 1 } els{ 0 }</FX_CODE>
+      </UseTemplate>
+    </Component>
+
+       <Component ID="BURNER_CONE_R2" Node="R2_EngineFX">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_GUID>{70D62465-1F74-4406-B041-DA950EFF026F}</FX_GUID>
+        <FX_CODE>(A:GENERAL ENG COMBUSTION:4, bool) (A:TURB ENG AFTERBURNER:4, Bool) and if{ 1 } els{ 0 }</FX_CODE>
+      </UseTemplate>
+    </Component>	
+	
+	
 
           <Loop>
             <Setup>
@@ -576,123 +571,143 @@
     </Component>
   </Component>
   
+
   
-     <Component ID="FX_WING_VAPOUR1" Node="VAPOR_NODE_LEFT1">
+  
+       <Component ID="FX_WING_VAPOUR_L1" Node="VAPOR_NODE_LEFT1">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>12</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
+      </UseTemplate>
+    </Component>
+   
+       <Component ID="FX_WING_VAPOUR_L2" Node="VAPOR_NODE_LEFT2">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
       </UseTemplate>
     </Component>
 	  
-     <Component ID="FX_WING_VAPOUR2" Node="VAPOR_NODE_LEFT2">
+       <Component ID="FX_WING_VAPOUR_L3" Node="VAPOR_NODE_LEFT3">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>14</FX_ROTATION_OFFSET_H>
-      </UseTemplate>
-    </Component>
-		  
-     <Component ID="FX_WING_VAPOUR3" Node="VAPOR_NODE_LEFT3">
-      <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>17</FX_ROTATION_OFFSET_H>
-      </UseTemplate>
-    </Component>
-		  
-     <Component ID="FX_WING_VAPOUR4" Node="VAPOR_NODE_LEFT4">
-      <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>21</FX_ROTATION_OFFSET_H>
-      </UseTemplate>
-    </Component>
-		  
-     <Component ID="FX_WING_VAPOUR5" Node="VAPOR_NODE_LEFT5">
-      <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>28</FX_ROTATION_OFFSET_H>
-      </UseTemplate>
-    </Component>
-			  
-     <Component ID="FX_WING_VAPOUR7" Node="VAPOR_NODE_LEFT7">
-      <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>28</FX_ROTATION_OFFSET_H>
-      </UseTemplate>
-    </Component>
-			  
-     <Component ID="FX_WING_VAPOUR8" Node="VAPOR_NODE_LEFT8">
-      <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>12</FX_ROTATION_OFFSET_H>
-      </UseTemplate>
-    </Component>
-			  
-
-
-
-
-	
-      <Component ID="FX_WING_VAPOURR1" Node="VAPOR_NODE_RIGHT_1">
-      <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>-12</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
       </UseTemplate>
     </Component>
 	  
-     <Component ID="FX_WING_VAPOURR2" Node="VAPOR_NODE_RIGHT2">
+       <Component ID="FX_WING_VAPOUR_L4" Node="VAPOR_NODE_LEFT4">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>-14</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
       </UseTemplate>
     </Component>
-		  
-     <Component ID="FX_WING_VAPOURR3" Node="VAPOR_NODE_RIGHT3">
+	  
+       <Component ID="FX_WING_VAPOUR_L5" Node="VAPOR_NODE_LEFT5">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>-18</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
       </UseTemplate>
     </Component>
-		  
-     <Component ID="FX_WING_VAPOURR4" Node="VAPOR_NODE_RIGHT4">
+	  
+       <Component ID="FX_WING_VAPOUR_L7" Node="VAPOR_NODE_LEFT7">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>-21</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
       </UseTemplate>
     </Component>
-		  
-     <Component ID="FX_WING_VAPOURR5" Node="VAPOR_NODE_RIGHT5">
+	  
+       <Component ID="FX_WING_VAPOUR_L8" Node="VAPOR_NODE_LEFT8">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>-28</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
       </UseTemplate>
     </Component>
-			  
-     <Component ID="FX_WING_VAPOURR6" Node="VAPOR_NODE_RIGHT7">
+	  
+       <Component ID="FX_WING_VAPOUR_L9" Node="VAPOR_NODE_LEFT9">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>-28</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_0>Side, 1</FX_GRAPH_PARAM_0>
       </UseTemplate>
     </Component>
-			  
-    <Component ID="FX_WING_VAPOURR7" Node="VAPOR_NODE_RIGHT8">
+
+
+
+
+
+ 
+       <Component ID="FX_WING_VAPOUR_R1" Node="VAPOR_NODE_RIGHT_1">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{2CEAE9FE-AD5A-41DD-82DF-969AA00D9F41}</FX_GUID>
-		<FX_ROTATION_OFFSET_H>-12</FX_ROTATION_OFFSET_H>
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
       </UseTemplate>
-    </Component>
+    </Component>	
+ 
+       <Component ID="FX_WING_VAPOUR_R2" Node="VAPOR_NODE_RIGHT2">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
+      </UseTemplate>
+    </Component>	
+ 
+       <Component ID="FX_WING_VAPOUR_R3" Node="VAPOR_NODE_RIGHT3">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
+      </UseTemplate>
+    </Component>	
+ 
+       <Component ID="FX_WING_VAPOUR_R4" Node="VAPOR_NODE_RIGHT4">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
+      </UseTemplate>
+    </Component>	
+ 
+       <Component ID="FX_WING_VAPOUR_R5" Node="VAPOR_NODE_RIGHT5">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
+      </UseTemplate>
+    </Component>	 
+       <Component ID="FX_WING_VAPOUR_R7" Node="VAPOR_NODE_RIGHT7">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
+      </UseTemplate>
+    </Component>	 
+       <Component ID="FX_WING_VAPOUR_R8" Node="VAPOR_NODE_RIGHT8">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
+      </UseTemplate>
+    </Component>	 
+       <Component ID="FX_WING_VAPOUR_R9" Node="VAPOR_NODE_RIGHT9">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 170 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp; if{ 1 } els{ 0 }</FX_CODE>
+        <FX_GUID>{E8B9FAE3-4C59-40C1-BF58-EDB157187E79}</FX_GUID>
+		<FX_GRAPH_PARAM_1>Side, -1</FX_GRAPH_PARAM_1>
+      </UseTemplate>
+    </Component>		
+
+  
+
+	  
+
 			  
 
 	  <!-- ############################################################ -->
@@ -714,20 +729,33 @@
 
 	
 	  
-     <Component ID="FX_ENGINE_SMOKE" Node="L1_EngineFX">
+     <Component ID="FX_ENGINE_SMOKE_L" Node="L1_EngineFX">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:TURB ENG CORRECTED N2:1, percent) 60 &gt; (A:GENERAL ENG1 THROTTLE LEVER POSITION, percent) 60.0 &gt; &amp; (A:AIRSPEED INDICATED, knots) 100 &gt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{B2BB2EFF-3A2E-41BD-A859-6E98601A948A}</FX_GUID>
+        <FX_CODE>(A:LIGHT LOGO:5, Bool)</FX_CODE>
+        <FX_GUID>{158F7181-6699-41BC-8B19-EF12511853C6}</FX_GUID>
       </UseTemplate>
     </Component>
 		  
-     <Component ID="FX_ENGINE_SMOKE_R" Node="R2_EngineFX">
+     <Component ID="FX_ENGINE_SMOKE_L1" Node="L2_EngineFX">
       <UseTemplate Name="ASOBO_GT_FX">
-        <FX_CODE>(A:TURB ENG CORRECTED N2:2, percent) 60 &gt; (A:GENERAL ENG2 THROTTLE LEVER POSITION, percent) 60.0 &gt; &amp; (A:AIRSPEED INDICATED, knots) 100 &gt; &amp; if{ 1 } els{ 0 }</FX_CODE>
-        <FX_GUID>{B2BB2EFF-3A2E-41BD-A859-6E98601A948A}</FX_GUID>
+        <FX_CODE>(A:LIGHT LOGO:5, Bool)</FX_CODE>
+        <FX_GUID>{158F7181-6699-41BC-8B19-EF12511853C6}</FX_GUID>
       </UseTemplate>
     </Component>	
-	
+	  
+     <Component ID="FX_ENGINE_SMOKE_R" Node="R1_EngineFX">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:LIGHT LOGO:5, Bool)</FX_CODE>
+        <FX_GUID>{158F7181-6699-41BC-8B19-EF12511853C6}</FX_GUID>
+      </UseTemplate>
+    </Component>
+		  
+     <Component ID="FX_ENGINE_SMOKE_R1" Node="R2_EngineFX">
+      <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:LIGHT LOGO:5, Bool)</FX_CODE>
+        <FX_GUID>{158F7181-6699-41BC-8B19-EF12511853C6}</FX_GUID>
+      </UseTemplate>
+    </Component>		
  
   		<Component ID="LANDING_FX">
 			<UseTemplate Name="ASOBO_WET_LG_GR_LANDING_FX">
@@ -955,25 +983,7 @@
 				</UseTemplate>
 		</Component>
 
-		<Component ID = "DragTrail_Left_FX">
-			<Parameters Type="Override">
-				<FX_GRAPH_PARAM_0>DT_Side, -1</FX_GRAPH_PARAM_0>
-			</Parameters>
-			<UseTemplate Name="ASOBO_FX_DRAGTRAIL">
-				<FX_NODE>fx_vorttrail_02</FX_NODE>
-				<FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp;</FX_CODE>
-				</UseTemplate>
-		</Component>
 
-		<Component ID = "DragTrail_Right_FX">
-			<Parameters Type="Override">
-				<FX_GRAPH_PARAM_0>DT_Side, 1</FX_GRAPH_PARAM_0>
-			</Parameters>
-			<UseTemplate Name="ASOBO_FX_DRAGTRAIL">
-				<FX_NODE>fx_vorttrail_01</FX_NODE>
-				<FX_CODE>(A:INCIDENCE ALPHA, Degrees) 6.0 &gt; (A:AIRSPEED INDICATED, knots) 140 &gt; &amp; (A:AIRSPEED INDICATED, knots) 300 &lt; &amp;</FX_CODE>
-				</UseTemplate>
-		</Component>
 
 		<Component ID = "FX1_LOW_ALTITUDE">
 			<Parameters Type="Override">
@@ -1067,6 +1077,61 @@
 				<FX_CODE>(A:TURB ENG PRIMARY NOZZLE PERCENT:4, Percent) 0 &gt; (A:GENERAL ENG COMBUSTION:4, Bool) 0 &gt;</FX_CODE>
 			</UseTemplate>
 		</Component>
+
+
+
+<Component ID="FX_VAPOUR_WING_L" Node="Vortex_Left">
+    <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:LIGHT LOGO:3, Bool)</FX_CODE>
+        <FX_GUID>{5E9BFBB3-104F-4CB2-8DFE-86F28E6AF5C2}</FX_GUID>
+    </UseTemplate>
+</Component>
+	
+<Component ID="FX_VAPOUR_WING_R" Node="Vortex_Right">
+    <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:LIGHT LOGO:3, Bool)</FX_CODE>
+        <FX_GUID>{5E9BFBB3-104F-4CB2-8DFE-86F28E6AF5C2}</FX_GUID>
+    </UseTemplate>
+</Component>
+
+
+
+ <Component ID="DC_BURNER_RIBBON_L" Node="L1_EngineFX">
+    <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:IS USER SIM, Bool) if{ (A:LIGHT LOGO:4, Bool) 100 * }</FX_CODE>
+        <FX_GUID>{79F02BD7-1FEE-45A4-BC77-1EC91B2CD72C}</FX_GUID>
+    </UseTemplate>
+</Component>
+
+ <Component ID="DC_BURNER_RIBBON_L2" Node="L2_EngineFX">
+    <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:IS USER SIM, Bool) if{ (A:LIGHT LOGO:4, Bool) 100 * }</FX_CODE>
+        <FX_GUID>{79F02BD7-1FEE-45A4-BC77-1EC91B2CD72C}</FX_GUID>
+    </UseTemplate>
+</Component>
+
+ <Component ID="DC_BURNER_RIBBON_R" Node="R1_EngineFX">
+    <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:IS USER SIM, Bool) if{ (A:LIGHT LOGO:4, Bool) 100 * }</FX_CODE>
+        <FX_GUID>{79F02BD7-1FEE-45A4-BC77-1EC91B2CD72C}</FX_GUID>
+    </UseTemplate>
+</Component>
+
+ <Component ID="DC_BURNER_RIBBON_R2" Node="R2_EngineFX">
+    <UseTemplate Name="ASOBO_GT_FX">
+        <FX_CODE>(A:IS USER SIM, Bool) if{ (A:LIGHT LOGO:4, Bool) 100 * }</FX_CODE>
+        <FX_GUID>{79F02BD7-1FEE-45A4-BC77-1EC91B2CD72C}</FX_GUID>
+    </UseTemplate>
+</Component>
+
+  <Component ID="MPBURNER_Viz" Node="MP_BURNERS">
+    <Visibility>
+      <Parameter>
+        <Code>(A:IS USER SIM, Bool) if{ (A:LIGHT LOGO:4, Bool) 100 * }</Code>
+      </Parameter>
+    </Visibility>
+  </Component>
+
 		
   <!-- ############################################################ -->
 
@@ -1112,7 +1177,7 @@
   <Component ID="Mach_Vapour" Node="Vapor_Cone">
     <Visibility>
       <Parameter>
-        <Code>(A:AIRSPEED MACH, Mach) 0.97 &gt; (A:AIRSPEED MACH, Mach) 0.98 &lt; &amp; if{ 1 } els{ 0 }</Code>
+        <Code>(A:AIRSPEED MACH, Mach) 0.98 &gt; (A:AIRSPEED MACH, Mach) 1.01 &lt; &amp; if{ 1 } els{ 0 }</Code>
       </Parameter>
     </Visibility>
   </Component>
@@ -1133,94 +1198,16 @@
     </Visibility>
   </Component>
 
-  <Component ID="F15E_GPU_Viz" Node="F15E_GPU">
-    <Visibility>
-      <Parameter>
-        <Code>
-          (L:GPU Switch, bool)
-          (A:ELECTRICAL MASTER BATTERY, bool) ! &amp;
-        </Code>
-      </Parameter>
-    </Visibility>
-  </Component>
 
 
-  <Component ID="Covers_Viz" Node="Covers">
-    <Visibility>
-      <Parameter>
-        <Code>(L:Covers Switch, bool) (A:ELECTRICAL MASTER BATTERY, bool) ! &amp;</Code>
-      </Parameter>
-    </Visibility>
-  </Component>
 
-  <Component ID="Intake_Viz" Node="Intake cover Left">
-    <Visibility>
-      <Parameter>
-        <Code>(L:Covers Switch, bool) (A:ELECTRICAL MASTER BATTERY, bool) ! &amp;</Code>
-      </Parameter>
-    </Visibility>
-  </Component>
 
-  <Component ID="Intake_Viz_R" Node="Intake cover Right">
-    <Visibility>
-      <Parameter>
-        <Code>(L:Covers Switch, bool) (A:ELECTRICAL MASTER BATTERY, bool) ! &amp;</Code>
-      </Parameter>
-    </Visibility>
-  </Component>
-
-  <Component ID="Ladder_Viz" Node="Ladder">
-    <Visibility>
-      <Parameter>
-        <Code>(L:Covers Switch, bool) (A:ELECTRICAL MASTER BATTERY, bool) ! &amp;</Code>
-      </Parameter>
-    </Visibility>
-  </Component>
 
 
 <Component ID="Reheat_Emissives">
 
 
-  <Component ID="Burner_Interior" Node="Afterburner_can_flames">
-    <Visibility>
-      <Parameter>
-        <Code>
-                (L:XMLVAR_AB_L_Current_Stage, number) 0 &gt;
-        </Code>
-      </Parameter>
-    </Visibility>
-  </Component>
 
-
-  <Component ID="Burner_Interior_RightB" Node="Afterburner_can_flamesB">
-    <Visibility>
-      <Parameter>
-        <Code>
-                (L:XMLVAR_AB_L2_Current_Stage, number) 0 &gt;
-        </Code>
-      </Parameter>
-    </Visibility>
-  </Component>
-  
-  <Component ID="Burner_Interior_RightC" Node="Afterburner_can_flamesC">
-    <Visibility>
-      <Parameter>
-        <Code>
-                (L:XMLVAR_AB_R_Current_Stage, number) 0 &gt;
-        </Code>
-      </Parameter>
-    </Visibility>
-  </Component>
-  
-  <Component ID="Burner_Interior_RightD" Node="Afterburner_can_flamesD">
-    <Visibility>
-      <Parameter>
-        <Code>
-                (L:XMLVAR_AB_R2_Current_Stage, number) 0 &gt;
-        </Code>
-      </Parameter>
-    </Visibility>
-  </Component>
 
 <Component ID="Burner_Face1" Node="AfterburnerFace1">
     <Visibility>
@@ -1337,7 +1324,7 @@
   <Component ID="TaxilightNode_Viz" Node="TaxiLightNode">
     <Visibility>
       <Parameter>
-        <Code>(A:GEAR POSITION, percent) 0 &gt;</Code>
+        <Code>(A:GEAR POSITION, percent) 90 &gt;</Code>
       </Parameter>
     </Visibility>
   </Component>
@@ -1345,30 +1332,11 @@
   <Component ID="LandinglightNode_Viz" Node="LandingLightNode">
     <Visibility>
       <Parameter>
-        <!-- <Code>(A:GEAR POSITION, percent) 0 &gt;</Code> -->
-        <Code>1</Code>
+        <Code>(A:GEAR POSITION, percent) 90 &gt;</Code>
       </Parameter>
     </Visibility>
   </Component>
  
-
-  
-<!--  <Component ID="FUEL_HOSE_Viz" Node="FUEL_HOSE">
-    <Visibility>
-      <Parameter>
-        <Code>(A:FUELTRUCK HOSE DEPLOYED, percent) 0 &gt; if{ 1 } els{ 0 }</Code>
-      </Parameter>
-    </Visibility>
-  </Component>
-    
-  <Component ID="GPU_HOSE_Viz" Node="GPU_HOSE">
-    <Visibility>
-      <Parameter>
-        <Code>(A:GROUNDPOWERUNIT HOSE DEPLOYED, percent) 0 &gt; if{ 1 } els{ 0 }</Code>
-      </Parameter>
-    </Visibility>
-  </Component> -->
-
 <!-- TFX INSTALLED -->
 <!-- PATH = dcdesigns-aircraft-concorde-private\SimObjects\Airplanes\dcdesigns-aircraft-concorde\model\dcdesigns_concorde.xml -->
 <!-- NAME = DCDesigns Concorde -->
@@ -1782,5 +1750,7 @@
 
 <!-- TFX VERSION 1.6 -->
 <!-- TFX END -->
+
+
 </Behaviors>
 </ModelInfo>

@@ -337,13 +337,20 @@
 		    }
 		(L:Dev_HSI, Bool) if{
 				(A:NAV HAS LOCALIZER:2, Bool) if{
-						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } } 
+						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } } 
 						(L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) } 
 				}
 				(A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) } 
 			}
 	  }
-      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) }
+      (L:GPS_DRIVES_NAV, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+      }
     </ANIM_CODE>
     <ANIM_LAG>200</ANIM_LAG>
   </UseTemplate>
@@ -400,9 +407,14 @@
           }
         }
       }
-      (L:GPS_DRIVES_NAV, Bool) if{ 
-			(A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
-	   }
+      (L:GPS_DRIVES_NAV, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_XTK, nmiles) 17 * 127 +
+        }
+        els{
+			    (A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
+        }
+	    }
     </ANIM_CODE>
     <ANIM_LAG>200</ANIM_LAG>
   </UseTemplate>
@@ -411,7 +423,7 @@
 <Template Name="CDI_Needle_ADI">
   <DefaultTemplateParameters>
     <ANIM_NAME>CDI_needleAction</ANIM_NAME>
-    <ANIM_LENGTH>360</ANIM_LENGTH>
+    <ANIM_LENGTH>254</ANIM_LENGTH>
   </DefaultTemplateParameters>
   <UseTemplate Name="ASOBO_GT_Anim_Code">
     <ANIM_CODE>
@@ -438,8 +450,13 @@
         }
       }
       (L:GPS_DRIVES_NAV, Bool) if{ 
-			(A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
-	   }
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_XTK, nmiles) 17 * 127 +
+        }
+        els{
+			    (A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
+        }
+	    }
     </ANIM_CODE>
     <ANIM_LAG>200</ANIM_LAG>
   </UseTemplate>
@@ -814,7 +831,7 @@
   </DefaultTemplateParameters>
   <UseTemplate Name="ASOBO_GT_Anim_Code">
     <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
-    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 50 *</ANIM_CODE>
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.4 - 80 * 25 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min</ANIM_CODE>
   </UseTemplate>
 </Template>
 <Template Name="DCD_MACH_GAUGE_PILOT">
@@ -825,7 +842,7 @@
   </DefaultTemplateParameters>
   <UseTemplate Name="ASOBO_GT_Anim_Code">
     <!-- <ANIM_WRAP>True</ANIM_WRAP> -->
-    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 50 *</ANIM_CODE>
+    <ANIM_CODE>(A:AIRSPEED MACH, Mach) 0.4 - 80 * 25 (L:TO_CG_SWITCH, bool) if{ 5 + } max 100 min</ANIM_CODE>
   </UseTemplate>
 </Template>
 <!-- NAV DIALS -->
@@ -1203,7 +1220,15 @@
       (L:GPS_DRIVES_NAV, Bool) ! if{
       (A:NAV HAS LOCALIZER:1, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } 100 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) 100 / 10 % int 10 * } }
       (A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) 100 / 10 % int 10 * } }
-      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 100 / 10 % int 10 * }
+      (L:GPS_DRIVES_NAV, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+      100 / 10 % int 10 *
+      }
     </ANIM_CODE>
   </UseTemplate>
 </Template>
@@ -1222,7 +1247,15 @@
       (L:GPS_DRIVES_NAV, Bool) ! if{
       (A:NAV HAS LOCALIZER:1, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } 10 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) 10 / 10 % int 10 * } }
       (A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) 10 / 10 % int 10 * } }
-      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 10 / 10 % int 10 * }
+      (L:GPS_DRIVES_NAV, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+      10 / 10 % int 10 *
+      }
     </ANIM_CODE>
   </UseTemplate>
 </Template>
@@ -1241,7 +1274,15 @@
       (L:GPS_DRIVES_NAV, Bool) ! if{
       (A:NAV HAS LOCALIZER:1, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:1, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:1, Degrees) 180 - } els{ (A:NAV LOCALIZER:1, Degrees) 180 + } 1 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:1, Degrees) 1 / 10 % int 10 * } }
       (A:NAV HAS LOCALIZER:1, Bool) ! if{ (A:NAV OBS:1, Degrees) 1 / 10 % int 10 * } }
-      (L:GPS_DRIVES_NAV, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 1 / 10 % int 10 * }
+      (L:GPS_DRIVES_NAV, Bool) if{ 
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+      1 / 10 % int 10 *
+      }
     </ANIM_CODE>
   </UseTemplate>
 </Template>
@@ -1259,7 +1300,15 @@
       (L:GPS_DRIVES_NAV2, Bool) ! if{
       (A:NAV HAS LOCALIZER:2, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } 100 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) 100 / 10 % int 10 * } }
       (A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) 100 / 10 % int 10 * } }
-      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 100 / 10 % int 10 * }
+      (L:GPS_DRIVES_NAV2, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+        100 / 10 % int 10 *
+      }
     </ANIM_CODE>
   </UseTemplate>
 </Template>
@@ -1278,7 +1327,15 @@
       (L:GPS_DRIVES_NAV2, Bool) ! if{
       (A:NAV HAS LOCALIZER:2, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } 10 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) 10 / 10 % int 10 * } }
       (A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) 10 / 10 % int 10 * } }
-      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 10 / 10 % int 10 * }
+      (L:GPS_DRIVES_NAV2, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+      10 / 10 % int 10 *
+      }
     </ANIM_CODE>
   </UseTemplate>
 </Template>
@@ -1297,7 +1354,15 @@
       (L:GPS_DRIVES_NAV2, Bool) ! if{
       (A:NAV HAS LOCALIZER:2, Bool) if{ (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) if{ (A:NAV LOCALIZER:2, Degrees) 180 &gt; if{ (A:NAV LOCALIZER:2, Degrees) 180 - } els{ (A:NAV LOCALIZER:2, Degrees) 180 + } 1 / 10 % int 10 * } (L:AUTOPILOT_BACKCOURSE_HOLD, Bool) ! if{ (A:NAV LOCALIZER:2, Degrees) 1 / 10 % int 10 * } }
       (A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) 1 / 10 % int 10 * } }
-      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) 1 / 10 % int 10 * }
+      (L:GPS_DRIVES_NAV2, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+      1 / 10 % int 10 *
+      }
     </ANIM_CODE>
   </UseTemplate>
 </Template>
@@ -1659,7 +1724,14 @@
 				(A:NAV HAS LOCALIZER:2, Bool) ! if{ (A:NAV OBS:2, Degrees) } 
 			}
 	  }
-      (L:GPS_DRIVES_NAV2, Bool) if{ (A:GPS WP TRUE BEARING, Degrees) }
+      (L:GPS_DRIVES_NAV2, Bool) if{
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_DSRTK, degrees)
+        }
+        els{
+          (A:GPS WP TRUE BEARING, Degrees)
+        }
+      }
     </ANIM_CODE>
     <ANIM_LAG>200</ANIM_LAG>
   </UseTemplate>
@@ -1697,8 +1769,13 @@
         }
       }
       (L:GPS_DRIVES_NAV2, Bool) if{ 
-			(A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
-	   }
+        (L:INS_AUTO_MAN, Bool) if{
+          (L:CIVA_XTK, nmiles) 17 * 127 +
+        }
+        els{
+			    (A:GPS WP CROSS TRK, nautical miles) 127 * 127 + 
+        }
+	    }
     </ANIM_CODE>
     <ANIM_LAG>200</ANIM_LAG>
   </UseTemplate>

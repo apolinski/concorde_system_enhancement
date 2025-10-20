@@ -8,6 +8,7 @@ var AP_Steering_Source;
     AP_Steering_Source[AP_Steering_Source["VOR2"] = 5] = "VOR2";
     AP_Steering_Source[AP_Steering_Source["ILST"] = 6] = "ILST";
     AP_Steering_Source[AP_Steering_Source["ILSN"] = 7] = "ILSN";
+    AP_Steering_Source[AP_Steering_Source["INS"] = 8] = "INS";
 })(AP_Steering_Source || (AP_Steering_Source = {}));
 var AP_Lat_Mode;
 (function (AP_Lat_Mode) {
@@ -304,6 +305,9 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
             case 7:
                 this.setSteeringSource(AP_Steering_Source.ILSN);
                 break;
+            case 8:
+                this.setSteeringSource(AP_Steering_Source.INS);
+                break;
         }
     }
 
@@ -362,6 +366,10 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
                 this.Set_GPS_Off();
                 this.Set_TCN_Off();
                 Simplane.setAutoPilotSelectedNav(2);
+                break;
+            case AP_Steering_Source.INS:
+                this.Set_GPS_Off();
+                this.Set_TCN_Off();
                 break;
         }
         // if (this.isStrgManaged) { this.ToggleNavManagedOn(); }
@@ -646,8 +654,16 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
                 }
                 break;
             case AP_Lat_Mode.NAV_INS:
-                this.setNavOn();
-                this.ap_lat_value = "";
+                if(SimVar.GetSimVarValue("L:INS_AUTO_MAN", "Bool")==false){
+                    this.setNavOn();
+                    this.ap_lat_value = "FMC TRK";
+                }
+                else{
+                    this.setNavOff();
+                    this.setHdgOn();
+                    SimVar.SetSimVarValue("AUTOPILOT HEADING LOCK DIR", "degrees", SimVar.GetSimVarValue("L:CIVA_HDG", "degrees"));
+                    this.ap_lat_value = "CIVA TRK";
+                }
                 break;
             case AP_Lat_Mode.NAV_VOR:
                 this.setNavOn();
@@ -1979,12 +1995,11 @@ class A320_Neo_CDU_MainDisplay extends FMCMainDisplay {
         }
     }
     MWS_M_CG(){
-        if (((SimVar.GetSimVarValue("CG PERCENT", "Percent")>51+4.5*SimVar.GetSimVarValue("AIRSPEED MACH", "Mach")+1 ||
-        SimVar.GetSimVarValue("CG PERCENT", "Percent")<51+4.5*SimVar.GetSimVarValue("AIRSPEED MACH", "Mach")-1) &&
-        ((!SimVar.GetSimVarValue("L:TO_CG_SWITCH", "Bool") && SimVar.GetSimVarValue("AIRSPEED MACH", "Mach")>(1/3))||
-        (SimVar.GetSimVarValue("L:TO_CG_SWITCH", "Bool") && SimVar.GetSimVarValue("AIRSPEED MACH", "Mach")>(4/9))))||
-        (!SimVar.GetSimVarValue("L:TO_CG_SWITCH", "Bool") && SimVar.GetSimVarValue("AIRSPEED MACH", "Mach")<(1/3)&&SimVar.GetSimVarValue("CG PERCENT", "Percent")>53.5)||
-        (SimVar.GetSimVarValue("L:TO_CG_SWITCH", "Bool") && SimVar.GetSimVarValue("AIRSPEED MACH", "Mach")<(4/9)&&SimVar.GetSimVarValue("CG PERCENT", "Percent")>54)) {
+        let CG = parseFloat(SimVar.GetSimVarValue("A:CG PERCENT", "percent"));
+        let Mach = parseFloat(SimVar.GetSimVarValue("A:AIRSPEED MACH", "mach"));
+        let CG_Aft = parseInt(SimVar.GetSimVarValue("L:TO_CG_SWITCH", "bool"));
+        if (Utils.Clamp((Mach-0.4)*80, 17+CG_Aft*5, 100)*0.09 + 50 >= CG ||
+            Utils.Clamp((Mach-0.4)*80, 17+CG_Aft*5, 100)*0.09 + 52 <= CG) {
             if(this._LightMCG==false){
                 this.triggerMWSWarning();
             }
